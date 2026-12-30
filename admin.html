@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin ASSIKS 2026</title>
 <style>
-  :root { --orange:#f97316; --orange-ink:#c2410c; --ink:#1c1917; --muted:#6b625a; --line:#e7dfd7; --tint:#fff5ec; --ok:#047857; --bad:#b91c1c; }
+  :root { --orange:#f97316; --orange-ink:#c2410c; --ink:#1c1917; --muted:#6b625a; --line:#e7dfd7; --tint:#fff5ec; --ok:#047857; --bad:#b91c1c; --dup:#b45309; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fbf8f5; font-size:14.5px; }
   header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:12px; }
@@ -39,6 +39,7 @@
   th { font-size:12px; color:var(--muted); font-weight:600; background:#fffaf6; border-top:0; position:sticky; top:0; }
   .scroll { max-height:520px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
   .ok { color:var(--ok); font-weight:600; }
+  .dup { color:var(--dup); font-size:12.5px; font-weight:600; }
   .no { color:#a59c93; }
   .stats { display:flex; gap:24px; flex-wrap:wrap; margin:6px 0 14px; }
   .stat strong { display:block; font-size:22px; }
@@ -92,7 +93,7 @@
     <section id="tab-monitor" class="tabpane hidden">
       <div class="card">
         <h2>Status pembuatan kartu</h2>
-        <p class="muted">Setiap kolom gelombang menunjukkan jumlah siswa yang kartunya sudah dibuat. Sekolah yang tidak punya peserta di gelombang tertentu tampil "Belum".</p>
+        <p class="muted">Setiap kolom gelombang menunjukkan jumlah siswa yang kartunya sudah dibuat. "Nama ganda" adalah nama yang muncul lebih dari sekali di sekolah dan gelombang yang sama. Angka dalam kurung adalah jumlah baris yang terkena.</p>
         <div id="mRingkas" class="stats"></div>
         <div class="toolbar">
           <input type="search" id="mCari" placeholder="Cari nama sekolah atau NPSN" oninput="renderMonitor()">
@@ -213,8 +214,8 @@
 // KONFIGURASI (anon key boleh ada di frontend, data dilindungi RLS)
 // ============================================================
 const CONFIG = {
-  SUPABASE_URL: 'https://icbefbsmiicnvmlvpjkm.supabase.co',
-  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljYmVmYnNtaWljbnZtbHZwamttIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NzI3NzYsImV4cCI6MjExNDE0ODc3Nn0.2TSaAdn0Ca-Rrd8_BnGw7ecmJU4Y0pgouMzeHcj3iiU'
+  SUPABASE_URL: 'https://GANTI-PROJECT.supabase.co',
+  SUPABASE_ANON_KEY: 'GANTI-ANON-KEY'
 };
 
 // Mata pelajaran default untuk gelombang baru
@@ -230,6 +231,7 @@ let inputRefs = {};       // referensi input per jadwal_hari.id
 let kodeGel = [];         // daftar gelombang (untuk monitor)
 let sekolahList = [];     // daftar sekolah
 let statusMap = {};       // school_id -> { gelombang -> baris v_status_sekolah }
+let gandaMap = {};        // school_id -> { gelombang -> baris v_nama_ganda }
 
 const $ = id => document.getElementById(id);
 
@@ -601,10 +603,11 @@ async function importSekolah(event) {
 // TAB MONITOR
 // ============================================================
 async function loadMonitor() {
-  const [gel, sekolah, status] = await Promise.all([
+  const [gel, sekolah, status, ganda] = await Promise.all([
     api('GET', 'gelombang?select=kode,kelas&order=kode'),
     api('GET', 'schools?select=id,nama,npsn&order=nama'),
-    api('GET', 'v_status_sekolah?select=*')
+    api('GET', 'v_status_sekolah?select=*'),
+    api('GET', 'v_nama_ganda?select=*')
   ]);
   kodeGel = gel;
   sekolahList = sekolah;
@@ -612,6 +615,11 @@ async function loadMonitor() {
   status.forEach(r => {
     if (!statusMap[r.school_id]) statusMap[r.school_id] = {};
     statusMap[r.school_id][r.gelombang] = r;
+  });
+  gandaMap = {};
+  ganda.forEach(r => {
+    if (!gandaMap[r.school_id]) gandaMap[r.school_id] = {};
+    gandaMap[r.school_id][r.gelombang] = r;
   });
   renderMonitor();
 }
@@ -621,11 +629,21 @@ function jumlahDi(sid, kode) {
   return r ? Number(r.jumlah_siswa) || 0 : 0;
 }
 
+function gandaDi(sid, kode) {
+  const r = gandaMap[sid] && gandaMap[sid][kode];
+  return r ? { nama: Number(r.nama_berulang) || 0, baris: Number(r.baris_berulang) || 0 } : { nama: 0, baris: 0 };
+}
+
 function selGel(sid, kode) {
   const r = statusMap[sid] && statusMap[sid][kode];
   if (!r || !Number(r.jumlah_siswa)) return el('td', {}, el('span', { class: 'no', text: 'Belum' }));
+
+  const g = gandaDi(sid, kode);
   return el('td', {},
-    el('span', { class: 'ok', text: r.jumlah_siswa + ' siswa' }), el('br'),
+    el('span', { class: 'ok', text: r.jumlah_siswa + ' siswa' }),
+    g.nama ? el('br') : null,
+    g.nama ? el('span', { class: 'dup', text: g.nama + ' nama ganda (' + g.baris + ' baris)' }) : null,
+    el('br'),
     el('span', { class: 'muted', style: 'margin:0', text: waktu(r.terakhir) })
   );
 }
@@ -678,11 +696,13 @@ function renderMonitor() {
 function exportMonitor() {
   const header = ['No', 'Sekolah', 'NPSN',
     ...kodeGel.map(g => 'Gel ' + g.kode + ' - jumlah siswa'),
+    ...kodeGel.map(g => 'Gel ' + g.kode + ' - nama ganda'),
     ...kodeGel.map(g => 'Gel ' + g.kode + ' - terakhir dibuat')];
 
   const rows = sekolahList.map((s, i) => [
     i + 1, s.nama, s.npsn || '',
     ...kodeGel.map(g => jumlahDi(s.id, g.kode)),
+    ...kodeGel.map(g => gandaDi(s.id, g.kode).nama),
     ...kodeGel.map(g => {
       const r = statusMap[s.id] && statusMap[s.id][g.kode];
       return r && Number(r.jumlah_siswa) ? r.terakhir : '';
