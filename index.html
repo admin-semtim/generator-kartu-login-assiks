@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator Kartu Login ASSIKS 2026</title>
+<style>
+  :root { --orange:#f97316; --orange-ink:#c2410c; --ink:#1c1917; --muted:#6b625a; --line:#e7dfd7; --tint:#fff5ec; --bg:#fffdfb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); font-size:15px; line-height:1.5; }
+  header { border-bottom:1px solid var(--line); background:#fff; }
+  .wrap { max-width:820px; margin:0 auto; padding:0 20px; }
+  .top { display:flex; align-items:center; gap:12px; padding:14px 0; }
+  .top img { height:40px; }
+  .top h1 { font-size:18px; margin:0; }
+  .top small { color:var(--muted); }
+  main { padding:28px 0 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:18px; }
+  .card h2 { font-size:17px; margin:0 0 6px; }
+  .card p { margin:0 0 12px; color:var(--muted); font-size:14px; }
+  label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
+  input[type=email], input[type=password], input[type=file] { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  button, .btn { font:inherit; font-weight:600; border:0; border-radius:9px; padding:11px 18px; cursor:pointer; background:var(--orange); color:var(--ink); text-decoration:none; display:inline-block; }
+  button.alt, .btn.alt { background:#fff; border:1px solid var(--line); }
+  button:disabled { background:#eee; color:#999; cursor:not-allowed; }
+  .step-no { display:inline-block; width:24px; height:24px; border-radius:50%; background:var(--tint); color:var(--orange-ink); text-align:center; line-height:24px; font-size:13px; font-weight:700; margin-right:8px; }
+  .stats { display:flex; gap:28px; flex-wrap:wrap; margin:10px 0; }
+  .stats strong { display:block; font-size:26px; }
+  .stats span { font-size:13px; color:var(--muted); }
+  .msg { font-size:14px; margin-top:10px; }
+  .msg.err { color:#b91c1c; }
+  .warn { max-height:220px; overflow:auto; border:1px solid var(--line); border-radius:8px; margin-top:10px; }
+  .warn div { padding:7px 10px; border-top:1px solid var(--line); font-size:13px; }
+  .warn div:first-child { border-top:0; }
+  .hidden { display:none !important; }
+  .bar { height:8px; background:var(--tint); border-radius:4px; overflow:hidden; margin-top:12px; }
+  .bar i { display:block; height:100%; width:0; background:var(--orange); transition:width .2s; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  footer { text-align:center; color:var(--muted); font-size:12.5px; padding:20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <img src="logo.png" alt="Logo ASSIKS" onerror="this.style.display='none'">
+    <div>
+      <h1>ASSIKS 2026</h1>
+      <small>Asesmen Standar Siswa Kota Semarang</small>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- LOGIN -->
+  <section id="loginCard" class="card">
+    <h2>Login admin</h2>
+    <p>Masuk untuk menyimpan data dan membuat kartu login.</p>
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="username">
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password">
+    <div class="actions"><button id="btnLogin" onclick="login()">Masuk</button></div>
+    <div id="loginMsg" class="msg err hidden"></div>
+  </section>
+
+  <!-- APLIKASI -->
+  <div id="appArea" class="hidden">
+
+    <section class="card">
+      <h2><span class="step-no">1</span>Unduh format Excel</h2>
+      <p>Gunakan format tabel sesuai template agar data peserta terbaca dengan benar.</p>
+      <a class="btn alt" href="https://docs.google.com/spreadsheets/d/1T2FlGebI_knTAE16UMWiHmHsq_aVOFVx/export?format=xlsx" target="_blank" rel="noopener">Download Format Excel</a>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-no">2</span>Unggah file data peserta</h2>
+      <p>Pilih file .xlsx atau .xls yang sudah diisi sesuai format.</p>
+      <input type="file" id="excelFile" accept=".xlsx,.xls" onchange="handleFile(event)">
+      <div id="fileMsg" class="msg hidden"></div>
+    </section>
+
+    <section id="previewCard" class="card hidden">
+      <h2><span class="step-no">3</span>Periksa data</h2>
+      <div class="stats">
+        <div><strong id="stSiswa">0</strong><span>siswa siap dibuat</span></div>
+        <div><strong id="stSekolah">0</strong><span>sekolah</span></div>
+        <div><strong id="stTolak">0</strong><span>baris dilewati / ditolak</span></div>
+      </div>
+      <div id="stGel" class="msg"></div>
+      <div id="stNisn" class="msg"></div>
+      <div id="warnList" class="warn hidden"></div>
+    </section>
+
+    <section id="genCard" class="card hidden">
+      <h2><span class="step-no">4</span>Simpan &amp; buat PDF</h2>
+      <p>Data disimpan ke database, lalu kartu login dan daftar hadir dibuat di browser.</p>
+      <button id="btnGenerate" onclick="generate()" disabled>Generate Kartu Login &amp; Daftar Hadir</button>
+      <div class="bar hidden" id="barWrap"><i id="bar"></i></div>
+      <div id="genMsg" class="msg"></div>
+      <div id="results" class="actions hidden">
+        <a id="linkKartu" class="btn" download>Download Kartu PDF</a>
+        <a id="linkHadir" class="btn alt" download>Download Daftar Hadir</a>
+        <button class="alt" onclick="resetApp()">Upload File Lain</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>&copy; 2026 Pemerintah Kota Semarang - ASSIKS</footer>
+
+<!-- Library: versi dikunci -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+// ============================================================
+// KONFIGURASI
+// ============================================================
+const CONFIG = {
+  SUPABASE_URL: 'https://GANTI-PROJECT.supabase.co',
+  SUPABASE_ANON_KEY: 'GANTI-ANON-KEY',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/GANTI-ID/exec'
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let token = null;
+let config = null;      // jadwal dari Apps Script
+let logoData = null;    // data PNG logo untuk PDF
+let fileName = '';
+let siswaSiap = [];     // data yang akan disimpan & dicetak
+let urlKartu = null, urlHadir = null;
+
+const $ = id => document.getElementById(id);
+const tick = () => new Promise(r => setTimeout(r, 0));
+
+// ============================================================
+// INIT
+// ============================================================
+(async function init() {
+  try {
+    const res = await fetch(CONFIG.APPS_SCRIPT_URL + '?action=config');
+    config = await res.json();
+    if (!config.success) throw new Error(config.message);
+  } catch (e) {
+    showMsg('loginMsg', 'Gagal memuat konfigurasi jadwal: ' + e.message, true);
+  }
+  logoData = await loadLogo();
+})();
+
+function loadLogo() {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      resolve(c.toDataURL('image/png'));
+    };
+    img.onerror = () => resolve(null);
+    img.src = 'logo.png';
+  });
+}
+
+function showMsg(id, text, isErr) {
+  const el = $(id);
+  el.textContent = text;
+  el.classList.remove('hidden');
+  el.classList.toggle('err', !!isErr);
+}
+
+// ============================================================
+// LOGIN (Supabase Auth)
+// ============================================================
+async function login() {
+  if (!config) return;
+  $('btnLogin').disabled = true;
+  try {
+    const res = await fetch(CONFIG.SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: $('email').value.trim(), password: $('password').value })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error('Email atau password salah.');
+    token = data.access_token;
+    $('loginCard').classList.add('hidden');
+    $('appArea').classList.remove('hidden');
+  } catch (e) {
+    showMsg('loginMsg', e.message, true);
+  } finally {
+    $('btnLogin').disabled = false;
+  }
+}
+
+// ============================================================
+// BACA & PERIKSA EXCEL
+// ============================================================
+async function handleFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (!/\.(xlsx|xls)$/i.test(file.name)) {
+    showMsg('fileMsg', 'Format tidak didukung. Gunakan .xlsx atau .xls.', true);
+    return;
+  }
+  fileName = file.name;
+  $('genMsg').textContent = '';
+  $('results').classList.add('hidden');
+  $('genCard').classList.add('hidden');
+  showMsg('fileMsg', 'Membaca file ' + file.name + '...', false);
+
+  try {
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, { type: 'array' });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: false });
+    if (rows.length < 2) throw new Error('File kosong atau tidak memiliki data siswa.');
+
+    const hasil = olahData(rows);
+    siswaSiap = hasil.siswa;
+    if (siswaSiap.length === 0) throw new Error('Tidak ada data siswa yang valid.');
+
+    tampilkanPeriksa(hasil);
+    $('fileMsg').classList.add('hidden');
+    $('genCard').classList.remove('hidden');
+    $('btnGenerate').disabled = false;
+  } catch (e) {
+    siswaSiap = [];
+    $('btnGenerate').disabled = true;
+    $('previewCard').classList.add('hidden');
+    showMsg('fileMsg', 'Gagal membaca file: ' + e.message, true);
+  }
+}
+
+function olahData(rows) {
+  const siswa = [];
+  const catatan = [];
+  const nisnTerlihat = {};
+  let nisnDiperbaiki = 0;
+
+  for (let i = 1; i < rows.length; i++) {
+    const r = [0, 1, 2, 3, 4, 5].map(k => String((rows[i] || [])[k] ?? '').trim());
+    const baris = i + 1;
+    if (r.every(c => c === '')) continue;
+
+    if (!r[1] || !r[2]) {
+      catatan.push({ baris, nama: r[1], jenis: 'dilewati', pesan: 'Nama murid atau NISN kosong.' });
+      continue;
+    }
+
+    const n = normalisasiNisn(r[2]);
+    if (n.diperbaiki) nisnDiperbaiki++;
+
+    const s = {
+      namaSekolah: r[0] || '-',
+      namaMurid: r[1],
+      nisn: n.nisn,
+      kelas: r[3],
+      gelombang: (r[4].match(/\d+/) || [''])[0],
+      sesi: (r[5].match(/\d+/) || [''])[0]
+    };
+    const g = config.gelombang[s.gelombang];
+
+    let tolak = null;
+    if (!n.valid) tolak = 'NISN "' + n.nisn + '" tidak valid (harus ' + config.panjangNisn + ' digit).';
+    else if (!g) tolak = 'Gelombang "' + r[4] + '" tidak dikenal.';
+    else if (!config.sesi[s.sesi]) tolak = 'Sesi "' + r[5] + '" tidak dikenal (1 sampai ' + config.sesiMaksimal + ').';
+
+    if (tolak) {
+      catatan.push({ baris, nama: r[1], jenis: 'ditolak', pesan: tolak });
+      continue;
+    }
+
+    if (nisnTerlihat[n.nisn]) {
+      catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'NISN sama dengan baris ' + nisnTerlihat[n.nisn] + '.' });
+    } else {
+      nisnTerlihat[n.nisn] = baris;
+    }
+
+    const kelasAngka = (r[3].match(/^\s*(\d+)/) || [])[1];
+    if (!kelasAngka) {
+      catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'Kelas kosong atau tidak dikenali.' });
+    } else if (kelasAngka !== g.kelas) {
+      catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'Kelas ' + r[3] + ' tidak sesuai gelombang ' + s.gelombang + ' (kelas ' + g.kelas + ').' });
+    }
+
+    siswa.push(s);
+  }
+  return { siswa, catatan, nisnDiperbaiki };
+}
+
+function normalisasiNisn(v) {
+  let s = String(v ?? '').trim().replace(/^'/, '').replace(/\s+/g, '').replace(/\.0+$/, '');
+  let diperbaiki = false;
+  if (/^\d+$/.test(s) && s.length < config.panjangNisn) {
+    s = s.padStart(config.panjangNisn, '0');
+    diperbaiki = true;
+  }
+  return { nisn: s, valid: new RegExp('^\\d{' + config.panjangNisn + '}$').test(s), diperbaiki };
+}
+
+function tampilkanPeriksa(hasil) {
+  const sekolah = new Set(hasil.siswa.map(s => s.namaSekolah));
+  const tolak = hasil.catatan.filter(c => c.jenis !== 'cek').length;
+
+  $('stSiswa').textContent = hasil.siswa.length;
+  $('stSekolah').textContent = sekolah.size;
+  $('stTolak').textContent = tolak;
+
+  const perGel = {};
+  hasil.siswa.forEach(s => perGel[s.gelombang] = (perGel[s.gelombang] || 0) + 1);
+  $('stGel').textContent = Object.keys(perGel).sort().map(g =>
+    'Gelombang ' + g + ' (kelas ' + config.gelombang[g].kelas + '): ' + perGel[g] + ' siswa'
+  ).join('  |  ');
+
+  $('stNisn').textContent = hasil.nisnDiperbaiki
+    ? 'NISN pada ' + hasil.nisnDiperbaiki + ' siswa dilengkapi angka 0 di depan.'
+    : '';
+
+  const box = $('warnList');
+  box.replaceChildren();
+  hasil.catatan.slice(0, 200).forEach(c => {
+    const div = document.createElement('div');
+    div.textContent = '[' + (c.jenis === 'cek' ? 'Cek' : c.jenis === 'dilewati' ? 'Dilewati' : 'Ditolak') + '] Baris ' + c.baris +
+      (c.nama ? ' (' + c.nama + ')' : '') + ': ' + c.pesan;
+    box.appendChild(div);
+  });
+  box.classList.toggle('hidden', hasil.catatan.length === 0);
+  $('previewCard').classList.remove('hidden');
+}
+
+// ============================================================
+// SIMPAN KE DATABASE LALU BUAT PDF
+// ============================================================
+async function generate() {
+  if (!siswaSiap.length) return;
+  $('btnGenerate').disabled = true;
+  $('barWrap').classList.remove('hidden');
+  setProgress(0, 'Menyimpan data ke database...');
+
+  try {
+    const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'save', token, namaFile: fileName, students: siswaSiap })
+    });
+    const save = await res.json();
+    if (!save.success) throw new Error(save.message);
+
+    setProgress(5, 'Membuat PDF kartu login...');
+    const blobKartu = await buatPdfKartu(siswaSiap, (p, t) => setProgress(5 + p * 0.45, t));
+
+    setProgress(50, 'Membuat PDF daftar hadir...');
+    const blobHadir = await buatPdfHadir(siswaSiap, (p, t) => setProgress(50 + p * 0.45, t));
+
+    setProgress(100, 'Selesai.');
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
+    if (urlKartu) URL.revokeObjectURL(urlKartu);
+    if (urlHadir) URL.revokeObjectURL(urlHadir);
+    urlKartu = URL.createObjectURL(blobKartu);
+    urlHadir = URL.createObjectURL(blobHadir);
+
+    $('linkKartu').href = urlKartu;
+    $('linkKartu').download = 'Kartu_Login_ASSIKS_2026_' + stamp + '.pdf';
+    $('linkHadir').href = urlHadir;
+    $('linkHadir').download = 'Daftar_Hadir_ASSIKS_2026_' + stamp + '.pdf';
+    $('results').classList.remove('hidden');
+
+    let pesan = save.saved + ' siswa tersimpan.';
+    if (save.ditolak && save.ditolak.length) pesan += ' ' + save.ditolak.length + ' baris ditolak server.';
+    $('genMsg').textContent = pesan;
+  } catch (e) {
+    $('genMsg').textContent = 'Gagal: ' + e.message;
+    $('genMsg').classList.add('err');
+    $('btnGenerate').disabled = false;
+  } finally {
+    $('barWrap').classList.add('hidden');
+  }
+}
+
+function setProgress(persen, teks) {
+  $('bar').style.width = persen + '%';
+  $('genMsg').textContent = teks;
+}
+
+function resetApp() {
+  siswaSiap = [];
+  fileName = '';
+  $('excelFile').value = '';
+  $('previewCard').classList.add('hidden');
+  $('genCard').classList.add('hidden');
+  $('fileMsg').classList.add('hidden');
+  $('genMsg').textContent = '';
+  $('genMsg').classList.remove('err');
+  $('results').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+
+// ============================================================
+// JADWAL & HELPER PDF
+// ============================================================
+function infoSiswa(s) {
+  const g = config.gelombang[s.gelombang];
+  return {
+    jam: config.sesi[s.sesi],
+    kelas: g.kelas,
+    hari: g.hari,
+    jadwal: g.hari.map((h, i) => ({ mapel: config.mapel[i] || '-', tgl: h.nama + ', ' + h.tgl }))
+  };
+}
+
+function potong(doc, teks, maks) {
+  let t = String(teks || '');
+  if (doc.getTextWidth(t) <= maks) return t;
+  while (t.length && doc.getTextWidth(t + '...') > maks) t = t.slice(0, -1);
+  return t + '...';
+}
+
+function newDoc() {
+  const { jsPDF } = window.jspdf;
+  return new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+}
+
+// ----- Kartu login: 2 kolom x 3 baris per halaman -----
+async function buatPdfKartu(list, onProgress) {
+  const doc = newDoc();
+  const W = 96, H = 88, M = 7, G = 4;
+
+  for (let i = 0; i < list.length; i++) {
+    const slot = i % 6;
+    if (i > 0 && slot === 0) {
+      doc.addPage();
+      await tick();
+    }
+    if (i % 60 === 0) onProgress(i / list.length, 'Membuat kartu ' + (i + 1) + ' dari ' + list.length + '...');
+
+    const col = slot % 2, row = Math.floor(slot / 2);
+    drawKartu(doc, list[i], M + col * (W + G), M + row * (H + G), W, H);
+  }
+  return doc.output('blob');
+}
+
+function drawKartu(doc, s, x, y, w, h) {
+  const info = infoSiswa(s);
+  const ink = [28, 25, 23], muted = [120, 113, 108];
+
+  doc.setDrawColor(...ink);
+  doc.setLineWidth(0.4);
+  doc.roundedRect(x, y, w, h, 2, 2, 'S');
+
+  // Header
+  if (logoData) doc.addImage(logoData, 'PNG', x + 3, y + 3, 13, 13);
+  doc.setTextColor(...ink);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+  doc.text('ASSIKS 2026', x + 18, y + 7);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(...muted);
+  doc.text('Asesmen Standar Siswa Kota Semarang', x + 18, y + 10.5);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...ink);
+  doc.text(potong(doc, s.namaSekolah, w - 22), x + 18, y + 15.5);
+  doc.setDrawColor(249, 115, 22); doc.setLineWidth(0.9);
+  doc.line(x, y + 18.5, x + w, y + 18.5);
+
+  // Data murid
+  const baris = (label, nilai, yy, bold) => {
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...muted);
+    doc.text(label, x + 4, yy);
+    doc.text(':', x + 30, yy);
+    doc.setFont('helvetica', bold ? 'bold' : 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
+    doc.text(potong(doc, nilai, w - 36), x + 33, yy);
+  };
+  baris('Nama Murid', s.namaMurid, y + 24.5, true);
+  baris('Kelas', String(s.kelas), y + 30);
+  baris('Gel / Sesi', 'Gel. ' + s.gelombang + ' / Sesi ' + s.sesi + '   (' + info.jam + ' WIB)', y + 35.5);
+
+  // Jadwal ujian
+  doc.setFillColor(255, 247, 237);
+  doc.setDrawColor(253, 186, 116);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(x + 3, y + 40, w - 6, 18, 1.5, 1.5, 'FD');
+  info.jadwal.forEach((j, i) => {
+    const yy = y + 45.5 + i * 6;
+    doc.setFillColor(194, 65, 12);
+    doc.roundedRect(x + 5, yy - 3.2, 14, 4.2, 1.5, 1.5, 'F');
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(255, 255, 255);
+    doc.text('Hari ' + (i + 1), x + 12, yy - 0.1, { align: 'center' });
+    doc.setFontSize(8.5); doc.setTextColor(...ink);
+    doc.text(j.mapel, x + 22, yy);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
+    doc.text(j.tgl, x + w - 6, yy, { align: 'right' });
+  });
+
+  // Kredensial
+  doc.setDrawColor(...ink);
+  doc.setLineWidth(0.3);
+  doc.roundedRect(x + 3, y + 61, w - 6, 17, 1.5, 1.5, 'S');
+  [['Username (NISN)', s.nisn, [4, 120, 87]], ['Password', s.password || s.nisn, [180, 83, 9]]].forEach((c, i) => {
+    const yy = y + 67 + i * 6.5;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...ink);
+    doc.text(c[0], x + 6, yy);
+    doc.text(':', x + 38, yy);
+    doc.setFont('courier', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...c[2]);
+    doc.text(c[1], x + 41, yy);
+  });
+}
+
+// ----- Daftar hadir: satu halaman per sekolah + gelombang + sesi + hari -----
+async function buatPdfHadir(list, onProgress) {
+  const doc = newDoc();
+  const groups = new Map();
+  list.forEach(s => {
+    const key = [s.namaSekolah, s.kelas, s.gelombang, s.sesi].join('|');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(s);
+  });
+
+  const total = [...groups.values()].length;
+  let idx = 0, first = true;
+  for (const siswa of groups.values()) {
+    const s0 = siswa[0];
+    const info = infoSiswa(s0);
+    for (let h = 0; h < info.hari.length; h++) {
+      if (!first) doc.addPage();
+      first = false;
+      drawHalamanHadir(doc, {
+        namaSekolah: s0.namaSekolah,
+        kelas: info.kelas,
+        sesi: s0.sesi,
+        jam: info.jam,
+        mapel: config.mapel[h] || '-',
+        tgl: info.hari[h].tgl,
+        siswa: siswa
+      });
+      await tick();
+    }
+    idx++;
+    if (idx % 20 === 0) onProgress(idx / total, 'Membuat daftar hadir ' + idx + ' dari ' + total + ' kelompok...');
+  }
+  return doc.output('blob');
+}
+
+function drawHalamanHadir(doc, g) {
+  const L = 15;
+  const ink = [0, 0, 0];
+
+  doc.setTextColor(...ink);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
+  doc.text('DAFTAR HADIR PESERTA', 105, 16, { align: 'center' });
+  doc.text('ASESMEN STANDAR SISWA KOTA SEMARANG', 105, 22, { align: 'center' });
+  doc.text('TAHUN 2026', 105, 28, { align: 'center' });
+  if (logoData) doc.addImage(logoData, 'PNG', L, 10, 18, 18);
+
+  doc.setFontSize(9.5);
+  const meta = [
+    ['SEKOLAH', g.namaSekolah, 'SESI', g.sesi],
+    ['MATA PELAJARAN', g.mapel, 'PUKUL', g.jam],
+    ['TANGGAL', g.tgl, 'KELAS', String(g.kelas)]
+  ];
+  meta.forEach((m, i) => {
+    const y = 42 + i * 8;
+    doc.text(m[0], L, y);
+    doc.text(':', L + 42, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(potong(doc, m[1], 90), L + 45, y);
+    doc.line(L + 45, y + 1.2, L + 105, y + 1.2);
+    doc.setFont('helvetica', 'bold');
+
+    doc.text(m[2], 120, y);
+    doc.text(':', 136, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text(potong(doc, m[3], 40), 139, y);
+    doc.line(139, y + 1.2, L + 180, y + 1.2);
+    doc.setFont('helvetica', 'bold');
+  });
+
+  doc.autoTable({
+    startY: 68,
+    margin: { left: L, right: 15 },
+    head: [['No.', 'NISN', 'Nama Peserta', 'Tanda Tangan']],
+    body: g.siswa.map((st, i) => [i + 1, st.nisn, st.namaMurid, '']),
+    theme: 'grid',
+    headStyles: { fillColor: [2, 132, 199], textColor: 255, halign: 'center', fontStyle: 'bold' },
+    styles: { fontSize: 9, cellPadding: 2, minCellHeight: 7, lineColor: 0, lineWidth: 0.2, textColor: 0 },
+    columnStyles: {
+      0: { halign: 'center', cellWidth: 12 },
+      1: { halign: 'center', cellWidth: 35 },
+      3: { cellWidth: 50 }
+    }
+  });
+
+  let y = doc.lastAutoTable.finalY + 8;
+  if (y > 240) { doc.addPage(); y = 20; }
+
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+  ['Jumlah Peserta yang Seharusnya Hadir', 'Jumlah Peserta yang Tidak Hadir', 'Jumlah Peserta Hadir'].forEach((t, i) => {
+    doc.text(t, L, y + i * 6);
+    doc.text(': ______ peserta', L + 70, y + i * 6);
+  });
+
+  doc.text('Proktor', 120, y);
+  doc.text('Pengawas', 165, y);
+  doc.text('(................)', 115, y + 22);
+  doc.text('(................)', 160, y + 22);
+  doc.text('NIP.', 115, y + 27);
+  doc.text('NIP.', 160, y + 27);
+}
+</script>
+</body>
+</html>
