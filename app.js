@@ -479,13 +479,20 @@ function newDoc() {
   return new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
 }
 
-// ----- Kartu login: 2 kolom x 3 baris per halaman -----
+// Mengatur warna, gaya huruf, dan ukuran sekaligus
+function gaya(doc, warna, gayaHuruf, ukuran) {
+  doc.setTextColor(...warna);
+  doc.setFont('helvetica', gayaHuruf);
+  doc.setFontSize(ukuran);
+}
+
+// ----- Kartu login: 2 kolom x 4 baris (8 kartu per halaman) -----
 async function buatPdfKartu(list, onProgress) {
   const doc = newDoc();
-  const W = 96, H = 88, M = 7, G = 4;
+  const W = 96, H = 66, M = 7, G = 4, GB = 3, PER_HALAMAN = 8;
 
   for (let i = 0; i < list.length; i++) {
-    const slot = i % 6;
+    const slot = i % PER_HALAMAN;
     if (i > 0 && slot === 0) {
       doc.addPage();
       await tick();
@@ -493,85 +500,130 @@ async function buatPdfKartu(list, onProgress) {
     if (i % 60 === 0) onProgress(i / list.length, 'Membuat kartu ' + (i + 1) + ' dari ' + list.length + '...');
 
     const col = slot % 2, row = Math.floor(slot / 2);
-    drawKartu(doc, list[i], M + col * (W + G), M + row * (H + G), W, H);
+    drawKartu(doc, list[i], M + col * (W + G), M + row * (H + GB), W, H);
   }
   return doc.output('blob');
 }
 
 function drawKartu(doc, s, x, y, w, h) {
   const info = infoSiswa(s);
-  const ink = [28, 25, 23], muted = [120, 113, 108];
+  const PAD = 3.5;
+  const INK = [31, 41, 55];        // abu-abu tua untuk teks utama
+  const MUTED = [107, 114, 128];   // abu-abu untuk label
+  const LINE = [156, 163, 175];    // abu-abu untuk garis dan bingkai
+  const BADGE = [55, 65, 81];      // abu-abu gelap untuk label hari
 
-  doc.setDrawColor(...ink);
-  doc.setLineWidth(0.4);
-  doc.roundedRect(x, y, w, h, 2, 2, 'S');
-
-  // Header
-  if (logoData) doc.addImage(logoData, 'PNG', x + 3, y + 3, 13, 13);
-  doc.setTextColor(...ink);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
-  doc.text('ASSIKS 2026', x + 18, y + 7);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(...muted);
-  doc.text('Asesmen Standar Siswa Kota Semarang', x + 18, y + 10.5);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...ink);
-  doc.text(potong(doc, s.namaSekolah, w - 22), x + 18, y + 15.5);
-  doc.setDrawColor(249, 115, 22); doc.setLineWidth(0.9);
-  doc.line(x, y + 18.5, x + w, y + 18.5);
-
-  // Nama murid
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...muted);
-  doc.text('Nama Murid', x + 4, y + 24.5);
-  doc.text(':', x + 30, y + 24.5);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
-  doc.text(potong(doc, s.namaMurid, w - 36), x + 33, y + 24.5);
-
-  // Kelas dan ruang
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...muted);
-  doc.text('Kelas', x + 4, y + 30);
-  doc.text(':', x + 30, y + 30);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
-  doc.text(String(info.kelas), x + 33, y + 30);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...muted);
-  doc.text('Ruang', x + 50, y + 30);
-  doc.text(':', x + 64, y + 30);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
-  doc.text(potong(doc, s.ruang || '-', w - 72), x + 67, y + 30);
-
-  // Gel / sesi
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...muted);
-  doc.text('Gel / Sesi', x + 4, y + 35.5);
-  doc.text(':', x + 30, y + 35.5);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
-  doc.text(potong(doc, 'Gel. ' + s.gelombang + ' / Sesi ' + s.sesi + '   (' + info.jam + ' WIB)', w - 36), x + 33, y + 35.5);
-
-  // Jadwal ujian
-  doc.setFillColor(255, 247, 237);
-  doc.setDrawColor(253, 186, 116);
+  // Bingkai kartu (putih)
+  doc.setDrawColor(...LINE);
   doc.setLineWidth(0.3);
-  doc.roundedRect(x + 3, y + 40, w - 6, 18, 1.5, 1.5, 'FD');
-  info.hari.forEach((h, i) => {
-    const yy = y + 45.5 + i * 6;
-    doc.setFillColor(194, 65, 12);
-    doc.roundedRect(x + 5, yy - 3.2, 14, 4.2, 1.5, 1.5, 'F');
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(255, 255, 255);
-    doc.text('Hari ' + (i + 1), x + 12, yy - 0.1, { align: 'center' });
-    doc.setFontSize(8.5); doc.setTextColor(...ink);
-    doc.text(potong(doc, h.mapel || '-', 40), x + 22, yy);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
-    doc.text(singkat(h.nama + ', ' + h.tgl), x + w - 6, yy, { align: 'right' });
+  doc.setFillColor(255, 255, 255);
+  doc.roundedRect(x, y, w, h, 2, 2, 'FD');
+
+  // ----- Header: logo, judul, nama sekolah -----
+  const LOGO = 9;
+  if (logoData) doc.addImage(logoData, 'PNG', x + PAD, y + PAD, LOGO, LOGO);
+  const tx = x + PAD + LOGO + 2.5;
+  const tw = x + w - PAD - tx;
+
+  gaya(doc, INK, 'bold', 8.5);
+  doc.text('ASSIKS 2026', tx, y + PAD + 3);
+  gaya(doc, MUTED, 'normal', 5.8);
+  doc.text('Asesmen Standar Siswa Kota Semarang', tx, y + PAD + 5.8);
+
+  // Nama sekolah: perkecil font sampai maksimal 2 baris, tanpa dipotong
+  let sz = 7.5;
+  gaya(doc, INK, 'bold', sz);
+  let lines = doc.splitTextToSize(s.namaSekolah, tw);
+  while (lines.length > 2 && sz > 5.5) {
+    sz -= 0.5;
+    gaya(doc, INK, 'bold', sz);
+    lines = doc.splitTextToSize(s.namaSekolah, tw);
+  }
+  const baseSekolah = y + PAD + 9.2;
+  doc.text(lines, tx, baseSekolah);
+
+  const bawahTeks = baseSekolah + (lines.length - 1) * sz * 0.41 + 1.2;
+  const bawahHeader = Math.max(y + PAD + LOGO, bawahTeks);
+  doc.setDrawColor(...LINE);
+  doc.setLineWidth(0.3);
+  doc.line(x + PAD, bawahHeader + 1.2, x + w - PAD, bawahHeader + 1.2);
+
+  // ----- Data murid -----
+  const LABEL_W = 19;
+  const colonX = x + PAD + LABEL_W;
+  const valX = colonX + 2.5;
+  const valW = x + w - PAD - valX;
+  let yy = bawahHeader + 5;
+
+  const field = (label, value, ukuranNilai) => {
+    gaya(doc, MUTED, 'normal', 7);
+    doc.text(label, x + PAD, yy);
+    doc.text(':', colonX, yy);
+    gaya(doc, INK, 'bold', ukuranNilai);
+    const isi = doc.splitTextToSize(String(value), valW);
+    doc.text(isi, valX, yy);
+    yy += isi.length * ukuranNilai * 0.41 + 1.4;
+  };
+
+  field('Nama Murid', s.namaMurid, 8.5);
+  field('Kelas', info.kelas, 8);
+  field('Ruang', s.ruang || '-', 8);
+  field('Gel / Sesi', 'Gel. ' + s.gelombang + ' / Sesi ' + s.sesi + ' (' + info.jam + ' WIB)', 8);
+
+  // ----- Jadwal ujian -----
+  const boxX = x + PAD, boxW = w - PAD * 2;
+  const BADGE_W = 12;
+  const mapelX = boxX + 2.5 + BADGE_W + 2.5;
+  const MAPEL_W = 26;
+  const tglX = mapelX + MAPEL_W + 2;
+  const tglW = boxX + boxW - 2.5 - tglX;
+
+  const rowsJadwal = info.hari.map((h, i) => {
+    gaya(doc, INK, 'bold', 7.5);
+    const mLines = doc.splitTextToSize(h.mapel || '-', MAPEL_W);
+    gaya(doc, INK, 'normal', 7);
+    const tLines = doc.splitTextToSize(singkat(h.nama + ', ' + h.tgl), tglW);
+    const n = Math.max(mLines.length, tLines.length);
+    return { urut: i + 1, mLines, tLines, tinggi: n * 7.5 * 0.41 + 1.6 };
   });
 
-  // Kredensial
-  doc.setDrawColor(...ink);
-  doc.setLineWidth(0.3);
-  doc.roundedRect(x + 3, y + 61, w - 6, 17, 1.5, 1.5, 'S');
-  [['Username (NISN)', s.nisn, [4, 120, 87]], ['Password', s.nisn, [180, 83, 9]]].forEach((c, i) => {
-    const yy = y + 67 + i * 6.5;
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...ink);
-    doc.text(c[0], x + 6, yy);
-    doc.text(':', x + 38, yy);
-    doc.setFont('courier', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...c[2]);
-    doc.text(c[1], x + 41, yy);
+  const jadwalH = rowsJadwal.reduce((a, r) => a + r.tinggi, 0) + 2.5;
+  doc.setDrawColor(...LINE);
+  doc.setFillColor(255, 255, 255);
+  doc.roundedRect(boxX, yy, boxW, jadwalH, 1.5, 1.5, 'S');
+
+  let ry = yy + 1.25;
+  rowsJadwal.forEach(r => {
+    const base = ry + 2.8;
+    doc.setFillColor(...BADGE);
+    doc.roundedRect(boxX + 2.5, base - 2.6, BADGE_W, 3.8, 1.2, 1.2, 'F');
+    gaya(doc, [255, 255, 255], 'bold', 5.8);
+    doc.text('Hari ' + r.urut, boxX + 2.5 + BADGE_W / 2, base, { align: 'center' });
+
+    gaya(doc, INK, 'bold', 7.5);
+    doc.text(r.mLines, mapelX, base);
+
+    gaya(doc, INK, 'normal', 7);
+    doc.text(r.tLines, boxX + boxW - 2.5, base, { align: 'right' });
+
+    ry += r.tinggi;
+  });
+  yy += jadwalH + 2;
+
+  // ----- Kredensial -----
+  const CRED_H = 13;
+  doc.setDrawColor(...LINE);
+  doc.roundedRect(boxX, yy, boxW, CRED_H, 1.5, 1.5, 'S');
+
+  [['Username (NISN)', s.nisn], ['Password', s.nisn]].forEach((c, i) => {
+    const by = yy + 5 + i * 5.5;
+    gaya(doc, INK, 'bold', 7);
+    doc.text(c[0], boxX + 3, by);
+    doc.text(':', boxX + 28, by);
+    doc.setFont('courier', 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...INK);
+    doc.text(c[1], boxX + 31, by);
   });
 }
 
