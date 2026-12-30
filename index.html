@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Generator Kartu Login ASSIKS 2026</title>
+  <title>Generator Kartu Login ASSIKS 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,11 +16,11 @@
       <div class="brand">
         <img class="brand-logo" src="logo.png" alt="Logo ASSIKS" onerror="this.style.display='none'">
         <div>
-          <p class="brand-name">ASSIKS 2026</p>
+          <p class="brand-name">ASSIKS 2027</p>
           <p class="brand-sub">Asesmen Standar Siswa Kota Semarang</p>
         </div>
       </div>
-      <span class="version">v.2.0</span>
+      <span class="version">v.3.0</span>
     </div>
   </header>
 
@@ -28,7 +28,7 @@
     <div class="shell">
 
       <section class="intro">
-        <h1>Generator Kartu Login ASSIKS 2026</h1>
+        <h1>Generator Kartu Login dan Daftar Hadir ASSIKS 2027</h1>
         <p>Unggah data peserta dalam format Excel, lalu unduh kartu login dan daftar hadir dalam bentuk PDF.</p>
       </section>
 
@@ -44,7 +44,7 @@
               <span class="bubble" aria-hidden="true">1</span>
               <div class="step-body">
                 <h3>Unduh format Excel</h3>
-                <p>Gunakan format tabel sesuai template. Kolom G berisi nama ruang (boleh kosong).</p>
+                <p>Gunakan format tabel sesuai template.</p>
                 <button type="button" onclick="downloadExcelTemplate()" class="btn btn-secondary">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/></svg>
                   <span>Download Format Excel</span>
@@ -56,7 +56,7 @@
               <span class="bubble" aria-hidden="true">2</span>
               <div class="step-body">
                 <h3>Unggah file data peserta</h3>
-                <p>Pilih file Excel yang telah diisi data nama peserta ASSIKS 2026 sesuai format.</p>
+                <p>Pilih file Excel yang telah diisi data nama peserta ASSIKS 2027 sesuai format.</p>
                 <div class="dropzone" id="dropZone">
                   <input type="file" id="excelFile" accept=".xlsx, .xls" class="visually-hidden" onchange="handleFileSelect(event)">
                   <label for="excelFile">
@@ -87,7 +87,7 @@
               <span class="bubble" aria-hidden="true">4</span>
               <div class="step-body">
                 <h3>Buat PDF</h3>
-                <p>Data disimpan ke database, lalu kartu login dan daftar hadir dibuat dari file yang diunggah.</p>
+                <p>Kartu login dan daftar hadir akan dibuat dari file yang diunggah.</p>
                 <button id="btnGenerate" type="button" onclick="startGeneration()" disabled class="btn btn-primary btn-block">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
                   <span>Generate Kartu Login &amp; Daftar Hadir</span>
@@ -102,7 +102,7 @@
         <div id="loadingSection" class="panel state hidden" role="status" aria-live="polite">
           <div class="fill-row" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
           <h3>Memproses data peserta</h3>
-          <p id="loadingStatus">Menyimpan data dan menyusun PDF...</p>
+          <p id="loadingStatus">Membuat kartu login dan daftar hadir lalu menyusun PDF...</p>
           <div class="progress"><i id="progressBar"></i></div>
         </div>
 
@@ -138,7 +138,7 @@
             <div class="ticket-brand">
               <img class="ticket-logo" src="logo.png" alt="" onerror="this.style.display='none'">
               <div>
-                <p class="ticket-title">ASSIKS 2026</p>
+                <p class="ticket-title">ASSIKS 2027</p>
                 <p class="ticket-sub">Asesmen Standar Siswa Kota Semarang</p>
               </div>
             </div>
@@ -167,7 +167,7 @@
   </main>
 
   <footer class="site-footer">
-    &copy; 2026 Pemerintah Kota Semarang - Asesmen Standar Siswa Kota Semarang (ASSIKS)
+    &copy; 2027 Pemerintah Kota Semarang - Asesmen Standar Siswa Kota Semarang (ASSIKS)
   </footer>
 
   <!-- Library: versi dikunci -->
