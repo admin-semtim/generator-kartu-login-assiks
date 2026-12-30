@@ -19,8 +19,8 @@
   .card h3 { font-size:15px; margin:0 0 10px; }
   .muted { color:var(--muted); font-size:13px; margin:0 0 12px; }
   label { display:block; font-size:12.5px; font-weight:600; margin:10px 0 4px; color:var(--muted); }
-  input { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; min-width:0; }
-  input[type=text], input[type=email], input[type=password], input[type=date], input[type=time], input[type=number], input[type=search] { width:100%; }
+  input, select { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; min-width:0; }
+  input[type=text], input[type=email], input[type=password], input[type=date], input[type=time], input[type=number], input[type=search], select { width:100%; }
   button { font:inherit; font-weight:600; border:0; border-radius:8px; padding:9px 16px; background:var(--orange); color:var(--ink); cursor:pointer; }
   button.alt { background:#fff; border:1px solid var(--line); }
   button.danger { background:#fff; color:var(--bad); border:1px solid #f1c6c6; padding:5px 10px; }
@@ -111,25 +111,43 @@
     <!-- ===== JADWAL & SESI ===== -->
     <section id="tab-jadwal" class="tabpane hidden">
       <div class="card">
-        <h2>Jadwal per gelombang</h2>
-        <p class="muted">Tanggal dan mata pelajaran dipakai di kartu login dan daftar hadir. Satu kelas boleh punya beberapa gelombang.</p>
-        <div id="jadwalList"></div>
+        <h2>Tambah gelombang</h2>
+        <p class="muted">Pilih kelas dan nomor gelombang, lalu isi tanggal ujian. Hari 1 otomatis Matematika dan hari 2 Bahasa Indonesia. Kelas 6 bisa punya beberapa gelombang, misalnya gelombang 3, 4, dan 5.</p>
+        <div class="grid">
+          <div>
+            <label for="gKelas">Kelas</label>
+            <select id="gKelas">
+              <option value="">-- Pilih kelas --</option>
+              <option value="4">Kelas 4</option>
+              <option value="5">Kelas 5</option>
+              <option value="6">Kelas 6</option>
+            </select>
+          </div>
+          <div>
+            <label for="gNomor">Gelombang ke-</label>
+            <select id="gNomor">
+              <option value="">-- Pilih --</option>
+              <option value="1">Gelombang 1</option>
+              <option value="2">Gelombang 2</option>
+              <option value="3">Gelombang 3</option>
+              <option value="4">Gelombang 4</option>
+              <option value="5">Gelombang 5</option>
+              <option value="6">Gelombang 6</option>
+              <option value="7">Gelombang 7</option>
+              <option value="8">Gelombang 8</option>
+              <option value="9">Gelombang 9</option>
+            </select>
+          </div>
+          <div><label for="gTgl1">Tanggal hari 1 (Matematika)</label><input type="date" id="gTgl1"></div>
+          <div><label for="gTgl2">Tanggal hari 2 (Bahasa Indonesia)</label><input type="date" id="gTgl2"></div>
+        </div>
+        <div class="actions"><button onclick="tambahGelombang()">Tambah gelombang</button></div>
       </div>
 
       <div class="card">
-        <h2>Tambah gelombang</h2>
-        <p class="muted">Kode gelombang harus sama dengan angka di kolom Gelombang file Excel, dan harus unik. Contoh: kelas 6 punya gelombang 3, 4, dan 5.</p>
-        <div class="grid">
-          <div><label for="gKode">Kode gelombang</label><input type="text" id="gKode" placeholder="contoh: 4"></div>
-          <div><label for="gKelas">Kelas</label><input type="text" id="gKelas" placeholder="contoh: 6"></div>
-        </div>
-        <div class="grid" style="margin-top:6px">
-          <div><label for="gMapel1">Hari 1 - mata pelajaran</label><input type="text" id="gMapel1" value="Matematika"></div>
-          <div><label for="gTgl1">Hari 1 - tanggal</label><input type="date" id="gTgl1"></div>
-          <div><label for="gMapel2">Hari 2 - mata pelajaran</label><input type="text" id="gMapel2" value="Bahasa Indonesia"></div>
-          <div><label for="gTgl2">Hari 2 - tanggal</label><input type="date" id="gTgl2"></div>
-        </div>
-        <div class="actions"><button onclick="tambahGelombang()">Tambah gelombang</button></div>
+        <h2>Daftar gelombang</h2>
+        <p class="muted">Tanggal dan mata pelajaran di sini dipakai di kartu login dan daftar hadir.</p>
+        <div id="jadwalList"></div>
       </div>
 
       <div class="card">
@@ -199,11 +217,15 @@ const CONFIG = {
   SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljYmVmYnNtaWljbnZtbHZwamttIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NzI3NzYsImV4cCI6MjExNDE0ODc3Nn0.2TSaAdn0Ca-Rrd8_BnGw7ecmJU4Y0pgouMzeHcj3iiU'
 };
 
+// Mata pelajaran default untuk gelombang baru
+const MAPEL_HARI_1 = 'Matematika';
+const MAPEL_HARI_2 = 'Bahasa Indonesia';
+
 // ============================================================
 // STATE
 // ============================================================
 let token = null;
-let jadwalGel = [];       // gelombang + hari (untuk tab Jadwal)
+let jadwalGel = [];       // gelombang + hari (untuk daftar gelombang)
 let inputRefs = {};       // referensi input per jadwal_hari.id
 let kodeGel = [];         // daftar gelombang (untuk monitor)
 let sekolahList = [];     // daftar sekolah
@@ -335,7 +357,7 @@ function renderJadwal() {
   inputRefs = {};
 
   if (!jadwalGel.length) {
-    box.appendChild(el('p', { class: 'muted', text: 'Belum ada gelombang. Tambahkan lewat form di bawah.' }));
+    box.appendChild(el('p', { class: 'muted', text: 'Belum ada gelombang. Tambahkan lewat form di atas.' }));
     return;
   }
 
@@ -377,26 +399,31 @@ async function simpanGelombang(kode) {
 }
 
 async function tambahGelombang() {
-  const kode = $('gKode').value.trim();
-  const kelas = $('gKelas').value.trim();
-  const m1 = $('gMapel1').value.trim();
+  const kelas = $('gKelas').value;
+  const kode = $('gNomor').value;
   const t1 = $('gTgl1').value;
-  const m2 = $('gMapel2').value.trim();
   const t2 = $('gTgl2').value;
 
-  if (!/^\d+$/.test(kode)) return toast('Kode gelombang harus angka, misalnya 4.', true);
-  if (!/^\d+$/.test(kelas)) return toast('Kelas harus angka, misalnya 6.', true);
-  if (!m1 || !m2 || !t1 || !t2) return toast('Mata pelajaran dan tanggal kedua hari wajib diisi.', true);
-  if (jadwalGel.some(g => g.kode === kode)) return toast('Kode gelombang ' + kode + ' sudah ada.', true);
+  if (!kelas) return toast('Pilih kelas.', true);
+  if (!kode) return toast('Pilih nomor gelombang.', true);
+  if (!t1 || !t2) return toast('Isi tanggal kedua hari ujian.', true);
+  if (t2 < t1) return toast('Tanggal hari 2 tidak boleh sebelum hari 1.', true);
+  if (jadwalGel.some(g => g.kode === kode)) {
+    return toast('Gelombang ' + kode + ' sudah ada. Ubah jadwalnya di daftar gelombang.', true);
+  }
 
   try {
     await api('POST', 'gelombang', { kode, kelas }, 'return=minimal');
     await api('POST', 'jadwal_hari', [
-      { gelombang: kode, urut: 1, mapel: m1, tanggal: t1 },
-      { gelombang: kode, urut: 2, mapel: m2, tanggal: t2 }
+      { gelombang: kode, urut: 1, mapel: MAPEL_HARI_1, tanggal: t1 },
+      { gelombang: kode, urut: 2, mapel: MAPEL_HARI_2, tanggal: t2 }
     ], 'return=minimal');
-    ['gKode', 'gKelas', 'gTgl1', 'gTgl2'].forEach(id => $(id).value = '');
-    toast('Gelombang ' + kode + ' ditambahkan.');
+
+    $('gKelas').value = '';
+    $('gNomor').value = '';
+    $('gTgl1').value = '';
+    $('gTgl2').value = '';
+    toast('Gelombang ' + kode + ' untuk kelas ' + kelas + ' ditambahkan.');
     await loadJadwal();
   } catch (e) {
     toast(e.message, true);
