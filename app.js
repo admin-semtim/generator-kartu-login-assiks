@@ -379,9 +379,9 @@ async function generate() {
   urlHadir = URL.createObjectURL(blobHadir);
 
   $('btnDownloadPdf').href = urlKartu;
-  $('btnDownloadPdf').download = 'Kartu_Login_ASSIKS_2026_' + stamp + '.pdf';
+  $('btnDownloadPdf').download = 'Kartu_Login_ASSIKS_2027_' + stamp + '.pdf';
   $('btnDownloadHadir').href = urlHadir;
-  $('btnDownloadHadir').download = 'Daftar_Hadir_ASSIKS_2026_' + stamp + '.pdf';
+  $('btnDownloadHadir').download = 'Daftar_Hadir_ASSIKS_2027_' + stamp + '.pdf';
 
   let pesan = 'Berhasil membuat ' + save.saved + ' kartu login siswa.';
   if (save.ditolak && save.ditolak.length) pesan += ' ' + save.ditolak.length + ' baris ditolak server.';
@@ -541,7 +541,7 @@ function drawKartu(doc, s, x, y, w, h) {
   const tw = x + w - PAD - tx;
 
   gaya(doc, INK, 'bold', 8.5);
-  doc.text('ASSIKS 2026', tx, y + PAD + 3);
+  doc.text('ASSIKS 2027', tx, y + PAD + 3);
   gaya(doc, MUTED, 'normal', 5.8);
   doc.text('Asesmen Standar Siswa Kota Semarang', tx, y + PAD + 5.8);
 
