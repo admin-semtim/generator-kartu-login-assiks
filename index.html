@@ -1,573 +1,1332 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generator Kartu Login ASSIKS 2026</title>
-<style>
-  :root { --orange:#f97316; --orange-ink:#c2410c; --ink:#1c1917; --muted:#6b625a; --line:#e7dfd7; --tint:#fff5ec; --bg:#fffdfb; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); font-size:15px; line-height:1.5; }
-  header { border-bottom:1px solid var(--line); background:#fff; }
-  .wrap { max-width:820px; margin:0 auto; padding:0 20px; }
-  .top { display:flex; align-items:center; gap:12px; padding:14px 0; }
-  .top img { height:40px; }
-  .top h1 { font-size:18px; margin:0; }
-  .top small { color:var(--muted); }
-  main { padding:28px 0 60px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:18px; }
-  .card h2 { font-size:17px; margin:0 0 6px; }
-  .card p { margin:0 0 12px; color:var(--muted); font-size:14px; }
-  input[type=file] { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
-  button, .btn { font:inherit; font-weight:600; border:0; border-radius:9px; padding:11px 18px; cursor:pointer; background:var(--orange); color:var(--ink); text-decoration:none; display:inline-block; }
-  button.alt, .btn.alt { background:#fff; border:1px solid var(--line); }
-  button:disabled { background:#eee; color:#999; cursor:not-allowed; }
-  .step-no { display:inline-block; width:24px; height:24px; border-radius:50%; background:var(--tint); color:var(--orange-ink); text-align:center; line-height:24px; font-size:13px; font-weight:700; margin-right:8px; }
-  .stats { display:flex; gap:28px; flex-wrap:wrap; margin:10px 0; }
-  .stats strong { display:block; font-size:26px; }
-  .stats span { font-size:13px; color:var(--muted); }
-  .msg { font-size:14px; margin-top:10px; }
-  .msg.err { color:#b91c1c; }
-  .warn { max-height:220px; overflow:auto; border:1px solid var(--line); border-radius:8px; margin-top:10px; }
-  .warn div { padding:7px 10px; border-top:1px solid var(--line); font-size:13px; }
-  .warn div:first-child { border-top:0; }
-  .hidden { display:none !important; }
-  .bar { height:8px; background:var(--tint); border-radius:4px; overflow:hidden; margin-top:12px; }
-  .bar i { display:block; height:100%; width:0; background:var(--orange); transition:width .2s; }
-  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
-  footer { text-align:center; color:var(--muted); font-size:12.5px; padding:20px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generator Kartu Login ASSIKS 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --tint: #fff5ec;
+      --tint-2: #ffe3cc;
+      --orange: #ff7a1a;
+      --orange-hover: #ff8e3c;
+      --orange-ink: #c2410c;
+      --ink: #1e1915;
+      --muted: #6b625a;
+      --line: #eee5dc;
+      --line-strong: #e2d3c4;
+      --dash: #f2b88a;
+      --disabled-bg: #f2eeea;
+      --disabled-ink: #a59c93;
+      --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Figtree', 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      --font-mono: 'Courier New', Courier, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ---------- Header ---------- */
+    .site-header { border-bottom: 1px solid var(--line); background: var(--white); }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-logo { height: 42px; width: auto; display: block; flex: none; }
+    .brand-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .version {
+      flex: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--orange-ink);
+      background: var(--tint);
+      border: 1px solid var(--tint-2);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    /* ---------- Layout ---------- */
+    main { flex: 1; padding-bottom: 64px; }
+    .shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-areas:
+        "intro aside"
+        "work  aside";
+      column-gap: 64px;
+      align-items: start;
+    }
+    .intro { grid-area: intro; padding: 56px 0 30px; }
+    .work { grid-area: work; }
+    .aside { grid-area: aside; position: sticky; top: 28px; padding-top: 56px; isolation: isolate; }
+
+    .intro h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5.2vw, 52px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      max-width: 14ch;
+    }
+    .intro p {
+      margin: 0;
+      max-width: 50ch;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    /* ---------- Banner error konfigurasi ---------- */
+    .banner {
+      border: 1px solid var(--orange-ink);
+      background: var(--tint);
+      color: var(--orange-ink);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* ---------- Workspace panel ---------- */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+    }
+    .steps { list-style: none; margin: 0; padding: 4px 32px; }
+    .step {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      column-gap: 18px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+    .step:first-child { border-top: 0; }
+
+    .bubble {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--orange);
+      background: var(--white);
+      color: var(--orange-ink);
+      font-size: 14px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .step.done .bubble { background: var(--orange); color: var(--ink); }
+
+    .step-body h3 {
+      margin: 4px 0 4px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+    }
+    .step-body p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn:focus-visible,
+    .dropzone:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+    .btn-primary { background: var(--orange); color: var(--ink); }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-primary:disabled {
+      background: var(--disabled-bg);
+      color: var(--disabled-ink);
+      cursor: not-allowed;
+    }
+    .btn-secondary { background: var(--white); color: var(--ink); border-color: var(--line-strong); }
+    .btn-secondary:hover { border-color: var(--orange); background: var(--tint); }
+    .btn-ghost { background: transparent; color: var(--muted); padding-left: 14px; padding-right: 14px; }
+    .btn-ghost:hover { color: var(--orange-ink); background: var(--tint); }
+    .btn-block { width: 100%; padding: 15px 20px; font-size: 15.5px; }
+
+    /* ---------- Dropzone ---------- */
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .dropzone {
+      border: 1.5px dashed var(--dash);
+      border-radius: 12px;
+      background: #fffaf6;
+      transition: border-color .15s ease, background-color .15s ease;
+    }
+    .dropzone:hover { background: var(--tint); border-color: var(--orange); }
+    .dropzone label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      cursor: pointer;
+    }
+    .dz-icon {
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--tint-2);
+      color: var(--orange-ink);
+      display: grid;
+      place-items: center;
+    }
+    .dz-icon svg { width: 22px; height: 22px; }
+    .dz-icon .icon-file { display: none; }
+    .dz-text { min-width: 0; flex: 1; }
+    .dz-name {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dz-meta { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); }
+    .dz-action { flex: none; font-size: 13.5px; font-weight: 600; color: var(--orange-ink); }
+    .dropzone.has-file { border-style: solid; border-color: var(--orange); background: var(--tint); }
+    .dropzone.has-file .dz-name { font-weight: 600; }
+    .dropzone.has-file .dz-icon { background: var(--orange); border-color: var(--orange); color: var(--ink); }
+    .dropzone.has-file .icon-upload { display: none; }
+    .dropzone.has-file .icon-file { display: block; }
+    .dropzone.is-drag { border-style: solid; border-color: var(--orange); background: var(--tint-2); }
+    .dropzone.has-error { border-color: var(--orange-ink); }
+    .dropzone.has-error .dz-meta { color: var(--orange-ink); font-weight: 600; }
+
+    /* ---------- Periksa data ---------- */
+    .check {
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: #fffaf6;
+      padding: 16px 18px;
+    }
+    .check-busy { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
+    .fill-row.mini { margin: 0; gap: 6px; justify-content: flex-start; }
+    .fill-row.mini span { width: 13px; height: 13px; border-width: 1.5px; }
+    .check-stats { display: flex; flex-wrap: wrap; gap: 28px; }
+    .stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .stat span { font-size: 13px; color: var(--muted); }
+    .check-gel { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+    .check-gel li { color: var(--ink); }
+    .check-gel li span { color: var(--muted); }
+    .check-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+    .check-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .check-head svg { width: 20px; height: 20px; flex: none; }
+    .check-head.good { color: var(--ink); }
+    .check-head.good svg { color: var(--orange-ink); }
+    .check-list {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      max-height: 210px;
+      overflow: auto;
+    }
+    .check-list li {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      column-gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .tag {
+      align-self: start;
+      justify-self: start;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .tag-skip { background: var(--ink); color: var(--white); }
+    .tag-warn { background: var(--tint-2); color: var(--orange-ink); }
+    .check-more { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+    .check-error { border-color: var(--orange-ink); }
+    .check-error strong { display: block; margin-bottom: 4px; font-size: 14.5px; }
+    .check-error p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* ---------- Loading dan hasil ---------- */
+    .state { text-align: center; padding: 64px 32px; }
+    .state h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    .state p { margin: 0 auto; max-width: 44ch; font-size: 14.5px; color: var(--muted); }
+
+    .fill-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; }
+    .fill-row span {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--orange);
+      background: transparent;
+      animation: fill 1.6s ease-in-out infinite;
+    }
+    .fill-row span:nth-child(2) { animation-delay: .15s; }
+    .fill-row span:nth-child(3) { animation-delay: .3s; }
+    .fill-row span:nth-child(4) { animation-delay: .45s; }
+    .fill-row span:nth-child(5) { animation-delay: .6s; }
+    @keyframes fill {
+      0%, 100% { background: transparent; }
+      30%, 60% { background: var(--orange); }
+    }
+    .progress { height: 6px; background: var(--tint); border-radius: 999px; overflow: hidden; margin: 22px auto 0; max-width: 360px; }
+    .progress i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .2s ease; }
+
+    .result-mark {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+    .result-mark svg { width: 30px; height: 30px; }
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .result-reset { margin-top: 14px; }
+
+    /* ---------- Kartu contoh ---------- */
+    .aside::before {
+      content: "";
+      position: absolute;
+      inset: 20px -48px -40px -48px;
+      z-index: -1;
+      background-image: radial-gradient(circle at center, transparent 5.5px, #f6dcc5 6px, #f6dcc5 7.5px, transparent 8px);
+      background-size: 30px 30px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 28%, transparent 70%);
+      mask-image: radial-gradient(ellipse at center, #000 28%, transparent 70%);
+    }
+    .ticket {
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 8px 8px 0 var(--tint-2);
+    }
+    .ticket-head {
+      padding: 14px 16px 12px;
+      border-bottom: 3px solid var(--orange);
+    }
+    .ticket-brand { display: flex; align-items: center; gap: 12px; }
+    .ticket-logo { height: 54px; width: auto; display: block; flex: none; }
+    .ticket-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.005em;
+    }
+    .ticket-sub { margin: 3px 0 0; font-size: 11px; line-height: 1.25; color: var(--muted); }
+    .ticket-school { margin-top: 12px; }
+    .ticket-body { padding: 14px 16px 16px; }
+
+    .sk { display: block; height: 9px; border-radius: 5px; background: var(--tint-2); }
+    .w-90 { width: 90%; } .w-75 { width: 75%; } .w-60 { width: 60%; }
+    .w-50 { width: 50%; } .w-40 { width: 40%; }
+
+    .rows { display: grid; gap: 11px; }
+    .row { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; font-size: 12px; }
+    .row dt { color: var(--muted); font-weight: 500; }
+    .row dd { margin: 0; }
+
+    .pair { display: flex; gap: 6px; }
+    .pair .sk { flex: 1; }
+
+    .jadwal {
+      margin-top: 14px;
+      padding: 9px 11px;
+      border: 1px solid var(--dash);
+      border-left: 4px solid var(--orange);
+      border-radius: 8px;
+      background: var(--tint);
+      display: grid;
+      gap: 8px;
+    }
+    .jd {
+      display: grid;
+      grid-template-columns: 50px 112px minmax(0, 1fr);
+      align-items: center;
+      column-gap: 8px;
+      font-size: 12.5px;
+    }
+    .jd .hari {
+      justify-self: start;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--white);
+      background: var(--orange-ink);
+      border-radius: 999px;
+      padding: 4px 8px;
+    }
+    .jd .mapel { font-weight: 600; }
+    .jd .sk { background: var(--white); border: 1px solid var(--tint-2); height: 10px; }
+
+    .stub {
+      border-top: 1.5px dashed var(--dash);
+      background: var(--tint);
+      padding: 14px 16px 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .stub .row { grid-template-columns: 112px minmax(0, 1fr); }
+    .stub .row dt { color: var(--ink); font-weight: 600; }
+    .pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--orange-ink);
+      background: var(--white);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 1px 8px;
+    }
+    .ticket-note {
+      margin: 18px 4px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 36ch;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 28px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "intro" "work" "aside";
+      }
+      .aside { position: static; padding-top: 48px; max-width: 380px; }
+      .aside::before { inset: 20px -20px -20px -20px; }
+      .intro { padding: 44px 0 26px; }
+    }
+    @media (max-width: 560px) {
+      .header-inner, .shell { padding-left: 16px; padding-right: 16px; }
+      .brand-logo { height: 36px; }
+      .brand-name { font-size: 17px; }
+      .brand-sub { display: none; }
+      .intro p { font-size: 16px; }
+      .steps { padding: 0 18px; }
+      .step { column-gap: 14px; padding: 24px 0; }
+      .state { padding: 48px 18px; }
+      .dz-action { display: none; }
+      .dropzone label { padding: 16px; }
+      .result-actions { flex-direction: column; }
+      .result-actions .btn { width: 100%; }
+      .aside { max-width: none; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap top">
-    <img src="logo.png" alt="Logo ASSIKS" onerror="this.style.display='none'">
-    <div>
-      <h1>ASSIKS 2026</h1>
-      <small>Asesmen Standar Siswa Kota Semarang</small>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="logo.png" alt="Logo ASSIKS" onerror="this.style.display='none'">
+        <div>
+          <p class="brand-name">ASSIKS 2026</p>
+          <p class="brand-sub">Asesmen Standar Siswa Kota Semarang</p>
+        </div>
+      </div>
+      <span class="version">v.2.0</span>
     </div>
-  </div>
-</header>
+  </header>
 
-<main class="wrap">
+  <main>
+    <div class="shell">
 
-  <section class="card">
-    <h2><span class="step-no">1</span>Unduh format Excel</h2>
-    <p>Gunakan format tabel sesuai template agar data peserta terbaca dengan benar.</p>
-    <a class="btn alt" href="https://docs.google.com/spreadsheets/d/1T2FlGebI_knTAE16UMWiHmHsq_aVOFVx/export?format=xlsx" target="_blank" rel="noopener">Download Format Excel</a>
-  </section>
+      <section class="intro">
+        <h1>Generator Kartu Login ASSIKS 2026</h1>
+        <p>Unggah data peserta dalam format Excel, lalu unduh kartu login dan daftar hadir dalam bentuk PDF.</p>
+      </section>
 
-  <section class="card">
-    <h2><span class="step-no">2</span>Unggah file data peserta</h2>
-    <p>Pilih file .xlsx atau .xls yang sudah diisi sesuai format.</p>
-    <input type="file" id="excelFile" accept=".xlsx,.xls" onchange="handleFile(event)">
-    <div id="fileMsg" class="msg hidden"></div>
-  </section>
+      <div class="work">
 
-  <section id="previewCard" class="card hidden">
-    <h2><span class="step-no">3</span>Periksa data</h2>
-    <div class="stats">
-      <div><strong id="stSiswa">0</strong><span>siswa siap dibuat</span></div>
-      <div><strong id="stSekolah">0</strong><span>sekolah</span></div>
-      <div><strong id="stTolak">0</strong><span>baris dilewati / ditolak</span></div>
+        <div id="configError" class="banner hidden" role="alert"></div>
+
+        <!-- Upload -->
+        <div id="uploadSection" class="panel">
+          <ol class="steps">
+
+            <li class="step" id="step1">
+              <span class="bubble" aria-hidden="true">1</span>
+              <div class="step-body">
+                <h3>Unduh format Excel</h3>
+                <p>Gunakan format tabel sesuai template agar data peserta terbaca dengan benar.</p>
+                <button type="button" onclick="downloadExcelTemplate()" class="btn btn-secondary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/></svg>
+                  <span>Download Format Excel</span>
+                </button>
+              </div>
+            </li>
+
+            <li class="step" id="step2">
+              <span class="bubble" aria-hidden="true">2</span>
+              <div class="step-body">
+                <h3>Unggah file data peserta</h3>
+                <p>Pilih file Excel yang telah diisi data nama peserta ASSIKS 2026 sesuai format.</p>
+                <div class="dropzone" id="dropZone">
+                  <input type="file" id="excelFile" accept=".xlsx, .xls" class="visually-hidden" onchange="handleFileSelect(event)">
+                  <label for="excelFile">
+                    <span class="dz-icon" aria-hidden="true">
+                      <svg class="icon-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5"/><path d="M7.5 9 12 4.5 16.5 9"/><path d="M5 15v3a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18v-3"/></svg>
+                      <svg class="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/></svg>
+                    </span>
+                    <span class="dz-text">
+                      <span id="fileNameDisplay" class="dz-name">Klik atau seret file Excel ke sini</span>
+                      <span id="fileMetaDisplay" class="dz-meta">Mendukung format .xlsx / .xls</span>
+                    </span>
+                    <span class="dz-action">Pilih file</span>
+                  </label>
+                </div>
+              </div>
+            </li>
+
+            <li class="step" id="step3">
+              <span class="bubble" aria-hidden="true">3</span>
+              <div class="step-body">
+                <h3>Periksa data</h3>
+                <p id="checkHint">Data diperiksa otomatis setelah file dipilih. Hasilnya muncul di sini sebelum PDF dibuat.</p>
+                <div id="checkPanel" class="check hidden" aria-live="polite"></div>
+              </div>
+            </li>
+
+            <li class="step" id="step4">
+              <span class="bubble" aria-hidden="true">4</span>
+              <div class="step-body">
+                <h3>Buat PDF</h3>
+                <p>Data disimpan ke database, lalu kartu login dan daftar hadir dibuat dari file yang diunggah.</p>
+                <button id="btnGenerate" type="button" onclick="startGeneration()" disabled class="btn btn-primary btn-block">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
+                  <span>Generate Kartu Login &amp; Daftar Hadir</span>
+                </button>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+
+        <!-- Loading -->
+        <div id="loadingSection" class="panel state hidden" role="status" aria-live="polite">
+          <div class="fill-row" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <h3>Memproses data peserta</h3>
+          <p id="loadingStatus">Menyimpan data dan menyusun PDF...</p>
+          <div class="progress"><i id="progressBar"></i></div>
+        </div>
+
+        <!-- Result -->
+        <div id="resultSection" class="panel state hidden" role="status" aria-live="polite">
+          <div class="result-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg>
+          </div>
+          <h3>Data berhasil diproses</h3>
+          <p id="resultCount">Total kartu login dan daftar hadir telah siap diunduh.</p>
+
+          <div class="result-actions">
+            <a id="btnDownloadPdf" href="#" download class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/></svg>
+              <span>Download Kartu PDF</span>
+            </a>
+            <a id="btnDownloadHadir" href="#" download class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11 12 15.5 16.5 11"/><path d="M5 19h14"/></svg>
+              <span>Download Daftar Hadir</span>
+            </a>
+          </div>
+          <div class="result-reset">
+            <button type="button" onclick="resetApp()" class="btn btn-ghost">Upload File Lain</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Contoh kartu -->
+      <aside class="aside" aria-label="Contoh kartu login">
+        <div class="ticket" aria-hidden="true">
+          <div class="ticket-head">
+            <div class="ticket-brand">
+              <img class="ticket-logo" src="logo.png" alt="" onerror="this.style.display='none'">
+              <div>
+                <p class="ticket-title">ASSIKS 2026</p>
+                <p class="ticket-sub">Asesmen Standar Siswa Kota Semarang</p>
+              </div>
+            </div>
+            <div class="ticket-school"><span class="sk w-90"></span></div>
+          </div>
+          <div class="ticket-body">
+            <dl class="rows" style="margin:0">
+              <div class="row"><dt>Nama Murid</dt><dd><span class="sk w-75"></span></dd></div>
+              <div class="row"><dt>Kelas</dt><dd><span class="sk w-40"></span></dd></div>
+              <div class="row"><dt>Gel / Sesi</dt><dd class="pair"><span class="sk"></span><span class="sk"></span></dd></div>
+            </dl>
+            <div class="jadwal">
+              <div class="jd"><span class="hari">Hari 1</span><span class="mapel">Matematika</span><span class="sk"></span></div>
+              <div class="jd"><span class="hari">Hari 2</span><span class="mapel">Bahasa Indonesia</span><span class="sk"></span></div>
+            </div>
+          </div>
+          <div class="stub">
+            <div class="row"><dt>Username (NISN)</dt><dd><span class="pill">NISN</span></dd></div>
+            <div class="row"><dt>Password</dt><dd><span class="pill">NISN</span></dd></div>
+          </div>
+        </div>
+        <p class="ticket-note">Contoh tampilan kartu. Hari 1 Matematika dan Hari 2 Bahasa Indonesia berlaku untuk semua kelas. Username dan password memakai NISN masing-masing peserta.</p>
+      </aside>
+
     </div>
-    <div id="stGel" class="msg"></div>
-    <div id="stNisn" class="msg"></div>
-    <div id="warnList" class="warn hidden"></div>
-  </section>
+  </main>
 
-  <section id="genCard" class="card hidden">
-    <h2><span class="step-no">4</span>Simpan &amp; buat PDF</h2>
-    <p>Data disimpan ke database, lalu kartu login dan daftar hadir dibuat di browser.</p>
-    <button id="btnGenerate" onclick="generate()" disabled>Generate Kartu Login &amp; Daftar Hadir</button>
-    <div class="bar hidden" id="barWrap"><i id="bar"></i></div>
-    <div id="genMsg" class="msg"></div>
-    <div id="results" class="actions hidden">
-      <a id="linkKartu" class="btn" download>Download Kartu PDF</a>
-      <a id="linkHadir" class="btn alt" download>Download Daftar Hadir</a>
-      <button class="alt" onclick="resetApp()">Upload File Lain</button>
-    </div>
-  </section>
+  <footer class="site-footer">
+    &copy; 2026 Pemerintah Kota Semarang - Asesmen Standar Siswa Kota Semarang (ASSIKS)
+  </footer>
 
-</main>
+  <!-- Library: versi dikunci -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
-<footer>&copy; 2026 Pemerintah Kota Semarang - ASSIKS</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-
-<script>
-// ============================================================
-// KONFIGURASI
-// ============================================================
-const CONFIG = {
-  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbx2G0N60BFhiKROKFvs_6fMdXPffq_ixPO6gd0FySmTIw9xzhQGCVlCjYI8c6l54Y4Ofg/exec'
-};
-
-// ============================================================
-// STATE
-// ============================================================
-let config = null;      // jadwal dari Apps Script
-let logoData = null;    // data PNG logo untuk PDF
-let fileName = '';
-let siswaSiap = [];     // data yang akan disimpan & dicetak
-let urlKartu = null, urlHadir = null;
-
-const $ = id => document.getElementById(id);
-const tick = () => new Promise(r => setTimeout(r, 0));
-
-// ============================================================
-// INIT
-// ============================================================
-(async function init() {
-  try {
-    const res = await fetch(CONFIG.APPS_SCRIPT_URL + '?action=config');
-    config = await res.json();
-    if (!config.success) throw new Error(config.message);
-  } catch (e) {
-    showMsg('fileMsg', 'Gagal memuat konfigurasi jadwal: ' + e.message, true);
-  }
-  logoData = await loadLogo();
-})();
-
-function loadLogo() {
-  return new Promise(resolve => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = img.naturalWidth;
-      c.height = img.naturalHeight;
-      c.getContext('2d').drawImage(img, 0, 0);
-      resolve(c.toDataURL('image/png'));
+  <script>
+    // ============================================================
+    // KONFIGURASI
+    // ============================================================
+    const CONFIG = {
+      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/GANTI-ID/exec'
     };
-    img.onerror = () => resolve(null);
-    img.src = 'logo.png';
-  });
-}
 
-function showMsg(id, text, isErr) {
-  const el = $(id);
-  el.textContent = text;
-  el.classList.remove('hidden');
-  el.classList.toggle('err', !!isErr);
-}
+    // ============================================================
+    // STATE
+    // ============================================================
+    let config = null;        // jadwal dari Apps Script
+    let logoData = null;      // data PNG logo untuk PDF
+    let selectedFile = null;
+    let fileName = '';
+    let siswaSiap = [];       // data yang akan disimpan & dicetak
+    let checkOk = false;
+    let checkToken = 0;
+    let urlKartu = null, urlHadir = null;
 
-// ============================================================
-// BACA & PERIKSA EXCEL
-// ============================================================
-async function handleFile(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  if (!config) {
-    showMsg('fileMsg', 'Konfigurasi jadwal belum termuat. Muat ulang halaman.', true);
-    return;
-  }
-  if (!/\.(xlsx|xls)$/i.test(file.name)) {
-    showMsg('fileMsg', 'Format tidak didukung. Gunakan .xlsx atau .xls.', true);
-    return;
-  }
-  fileName = file.name;
-  $('genMsg').textContent = '';
-  $('genMsg').classList.remove('err');
-  $('results').classList.add('hidden');
-  $('genCard').classList.add('hidden');
-  showMsg('fileMsg', 'Membaca file ' + file.name + '...', false);
+    const DEFAULT_FILE_LABEL = 'Klik atau seret file Excel ke sini';
+    const DEFAULT_FILE_META = 'Mendukung format .xlsx / .xls';
 
-  try {
-    const buf = await file.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array' });
-    const ws = wb.Sheets[wb.SheetNames[0]];
-    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: false });
-    if (rows.length < 2) throw new Error('File kosong atau tidak memiliki data siswa.');
+    const $ = id => document.getElementById(id);
+    const tick = () => new Promise(r => setTimeout(r, 0));
 
-    const hasil = olahData(rows);
-    siswaSiap = hasil.siswa;
-    if (siswaSiap.length === 0) throw new Error('Tidak ada data siswa yang valid.');
+    // ============================================================
+    // INIT
+    // ============================================================
+    (async function init() {
+      logoData = await loadLogo();
+      try {
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL + '?action=config');
+        config = await res.json();
+        if (!config.success) throw new Error(config.message);
+      } catch (e) {
+        $('configError').textContent = 'Gagal memuat konfigurasi jadwal: ' + e.message + ' Muat ulang halaman.';
+        $('configError').classList.remove('hidden');
+      }
+    })();
 
-    tampilkanPeriksa(hasil);
-    $('fileMsg').classList.add('hidden');
-    $('genCard').classList.remove('hidden');
-    $('btnGenerate').disabled = false;
-  } catch (e) {
-    siswaSiap = [];
-    $('btnGenerate').disabled = true;
-    $('previewCard').classList.add('hidden');
-    showMsg('fileMsg', 'Gagal membaca file: ' + e.message, true);
-  }
-}
-
-function olahData(rows) {
-  const siswa = [];
-  const catatan = [];
-  const nisnTerlihat = {};
-  let nisnDiperbaiki = 0;
-
-  for (let i = 1; i < rows.length; i++) {
-    const r = [0, 1, 2, 3, 4, 5].map(k => String((rows[i] || [])[k] ?? '').trim());
-    const baris = i + 1;
-    if (r.every(c => c === '')) continue;
-
-    if (!r[1] || !r[2]) {
-      catatan.push({ baris, nama: r[1], jenis: 'dilewati', pesan: 'Nama murid atau NISN kosong.' });
-      continue;
-    }
-
-    const n = normalisasiNisn(r[2]);
-    if (n.diperbaiki) nisnDiperbaiki++;
-
-    const s = {
-      namaSekolah: r[0] || '-',
-      namaMurid: r[1],
-      nisn: n.nisn,
-      kelas: r[3],
-      gelombang: (r[4].match(/\d+/) || [''])[0],
-      sesi: (r[5].match(/\d+/) || [''])[0]
-    };
-    const g = config.gelombang[s.gelombang];
-
-    let tolak = null;
-    if (!n.valid) tolak = 'NISN "' + n.nisn + '" tidak valid (harus ' + config.panjangNisn + ' digit).';
-    else if (!g) tolak = 'Gelombang "' + r[4] + '" tidak dikenal.';
-    else if (!config.sesi[s.sesi]) tolak = 'Sesi "' + r[5] + '" tidak dikenal (1 sampai ' + config.sesiMaksimal + ').';
-
-    if (tolak) {
-      catatan.push({ baris, nama: r[1], jenis: 'ditolak', pesan: tolak });
-      continue;
-    }
-
-    if (nisnTerlihat[n.nisn]) {
-      catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'NISN sama dengan baris ' + nisnTerlihat[n.nisn] + '.' });
-    } else {
-      nisnTerlihat[n.nisn] = baris;
-    }
-
-    const kelasAngka = (r[3].match(/^\s*(\d+)/) || [])[1];
-    if (!kelasAngka) {
-      catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'Kelas kosong atau tidak dikenali.' });
-    } else if (kelasAngka !== g.kelas) {
-      catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'Kelas ' + r[3] + ' tidak sesuai gelombang ' + s.gelombang + ' (kelas ' + g.kelas + ').' });
-    }
-
-    siswa.push(s);
-  }
-  return { siswa, catatan, nisnDiperbaiki };
-}
-
-function normalisasiNisn(v) {
-  let s = String(v ?? '').trim().replace(/^'/, '').replace(/\s+/g, '').replace(/\.0+$/, '');
-  let diperbaiki = false;
-  if (/^\d+$/.test(s) && s.length < config.panjangNisn) {
-    s = s.padStart(config.panjangNisn, '0');
-    diperbaiki = true;
-  }
-  return { nisn: s, valid: new RegExp('^\\d{' + config.panjangNisn + '}$').test(s), diperbaiki };
-}
-
-function tampilkanPeriksa(hasil) {
-  const sekolah = new Set(hasil.siswa.map(s => s.namaSekolah));
-  const tolak = hasil.catatan.filter(c => c.jenis !== 'cek').length;
-
-  $('stSiswa').textContent = hasil.siswa.length;
-  $('stSekolah').textContent = sekolah.size;
-  $('stTolak').textContent = tolak;
-
-  const perGel = {};
-  hasil.siswa.forEach(s => perGel[s.gelombang] = (perGel[s.gelombang] || 0) + 1);
-  $('stGel').textContent = Object.keys(perGel).sort().map(g =>
-    'Gelombang ' + g + ' (kelas ' + config.gelombang[g].kelas + '): ' + perGel[g] + ' siswa'
-  ).join('  |  ');
-
-  $('stNisn').textContent = hasil.nisnDiperbaiki
-    ? 'NISN pada ' + hasil.nisnDiperbaiki + ' siswa dilengkapi angka 0 di depan.'
-    : '';
-
-  const box = $('warnList');
-  box.replaceChildren();
-  hasil.catatan.slice(0, 200).forEach(c => {
-    const div = document.createElement('div');
-    div.textContent = '[' + (c.jenis === 'cek' ? 'Cek' : c.jenis === 'dilewati' ? 'Dilewati' : 'Ditolak') + '] Baris ' + c.baris +
-      (c.nama ? ' (' + c.nama + ')' : '') + ': ' + c.pesan;
-    box.appendChild(div);
-  });
-  box.classList.toggle('hidden', hasil.catatan.length === 0);
-  $('previewCard').classList.remove('hidden');
-}
-
-// ============================================================
-// SIMPAN KE DATABASE LALU BUAT PDF
-// ============================================================
-async function generate() {
-  if (!siswaSiap.length) return;
-  $('btnGenerate').disabled = true;
-  $('barWrap').classList.remove('hidden');
-  setProgress(0, 'Menyimpan data ke database...');
-
-  try {
-    const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'save', namaFile: fileName, students: siswaSiap })
-    });
-    const save = await res.json();
-    if (!save.success) throw new Error(save.message);
-
-    setProgress(5, 'Membuat PDF kartu login...');
-    const blobKartu = await buatPdfKartu(siswaSiap, (p, t) => setProgress(5 + p * 0.45, t));
-
-    setProgress(50, 'Membuat PDF daftar hadir...');
-    const blobHadir = await buatPdfHadir(siswaSiap, (p, t) => setProgress(50 + p * 0.45, t));
-
-    setProgress(100, 'Selesai.');
-    const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
-    if (urlKartu) URL.revokeObjectURL(urlKartu);
-    if (urlHadir) URL.revokeObjectURL(urlHadir);
-    urlKartu = URL.createObjectURL(blobKartu);
-    urlHadir = URL.createObjectURL(blobHadir);
-
-    $('linkKartu').href = urlKartu;
-    $('linkKartu').download = 'Kartu_Login_ASSIKS_2026_' + stamp + '.pdf';
-    $('linkHadir').href = urlHadir;
-    $('linkHadir').download = 'Daftar_Hadir_ASSIKS_2026_' + stamp + '.pdf';
-    $('results').classList.remove('hidden');
-
-    let pesan = save.saved + ' siswa tersimpan.';
-    if (save.ditolak && save.ditolak.length) pesan += ' ' + save.ditolak.length + ' baris ditolak server.';
-    $('genMsg').textContent = pesan;
-  } catch (e) {
-    $('genMsg').textContent = 'Gagal: ' + e.message;
-    $('genMsg').classList.add('err');
-    $('btnGenerate').disabled = false;
-  } finally {
-    $('barWrap').classList.add('hidden');
-  }
-}
-
-function setProgress(persen, teks) {
-  $('bar').style.width = persen + '%';
-  $('genMsg').textContent = teks;
-}
-
-function resetApp() {
-  siswaSiap = [];
-  fileName = '';
-  $('excelFile').value = '';
-  $('previewCard').classList.add('hidden');
-  $('genCard').classList.add('hidden');
-  $('fileMsg').classList.add('hidden');
-  $('genMsg').textContent = '';
-  $('genMsg').classList.remove('err');
-  $('results').classList.add('hidden');
-  window.scrollTo(0, 0);
-}
-
-// ============================================================
-// JADWAL & HELPER PDF
-// ============================================================
-function infoSiswa(s) {
-  const g = config.gelombang[s.gelombang];
-  return {
-    jam: config.sesi[s.sesi],
-    kelas: g.kelas,
-    hari: g.hari,
-    jadwal: g.hari.map((h, i) => ({ mapel: config.mapel[i] || '-', tgl: h.nama + ', ' + h.tgl }))
-  };
-}
-
-function potong(doc, teks, maks) {
-  let t = String(teks || '');
-  if (doc.getTextWidth(t) <= maks) return t;
-  while (t.length && doc.getTextWidth(t + '...') > maks) t = t.slice(0, -1);
-  return t + '...';
-}
-
-function newDoc() {
-  const { jsPDF } = window.jspdf;
-  return new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-}
-
-// ----- Kartu login: 2 kolom x 3 baris per halaman -----
-async function buatPdfKartu(list, onProgress) {
-  const doc = newDoc();
-  const W = 96, H = 88, M = 7, G = 4;
-
-  for (let i = 0; i < list.length; i++) {
-    const slot = i % 6;
-    if (i > 0 && slot === 0) {
-      doc.addPage();
-      await tick();
-    }
-    if (i % 60 === 0) onProgress(i / list.length, 'Membuat kartu ' + (i + 1) + ' dari ' + list.length + '...');
-
-    const col = slot % 2, row = Math.floor(slot / 2);
-    drawKartu(doc, list[i], M + col * (W + G), M + row * (H + G), W, H);
-  }
-  return doc.output('blob');
-}
-
-function drawKartu(doc, s, x, y, w, h) {
-  const info = infoSiswa(s);
-  const ink = [28, 25, 23], muted = [120, 113, 108];
-
-  doc.setDrawColor(...ink);
-  doc.setLineWidth(0.4);
-  doc.roundedRect(x, y, w, h, 2, 2, 'S');
-
-  // Header
-  if (logoData) doc.addImage(logoData, 'PNG', x + 3, y + 3, 13, 13);
-  doc.setTextColor(...ink);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
-  doc.text('ASSIKS 2026', x + 18, y + 7);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(...muted);
-  doc.text('Asesmen Standar Siswa Kota Semarang', x + 18, y + 10.5);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...ink);
-  doc.text(potong(doc, s.namaSekolah, w - 22), x + 18, y + 15.5);
-  doc.setDrawColor(249, 115, 22); doc.setLineWidth(0.9);
-  doc.line(x, y + 18.5, x + w, y + 18.5);
-
-  // Data murid
-  const baris = (label, nilai, yy) => {
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...muted);
-    doc.text(label, x + 4, yy);
-    doc.text(':', x + 30, yy);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
-    doc.text(potong(doc, nilai, w - 36), x + 33, yy);
-  };
-  baris('Nama Murid', s.namaMurid, y + 24.5);
-  baris('Kelas', String(s.kelas), y + 30);
-  baris('Gel / Sesi', 'Gel. ' + s.gelombang + ' / Sesi ' + s.sesi + '   (' + info.jam + ' WIB)', y + 35.5);
-
-  // Jadwal ujian
-  doc.setFillColor(255, 247, 237);
-  doc.setDrawColor(253, 186, 116);
-  doc.setLineWidth(0.3);
-  doc.roundedRect(x + 3, y + 40, w - 6, 18, 1.5, 1.5, 'FD');
-  info.jadwal.forEach((j, i) => {
-    const yy = y + 45.5 + i * 6;
-    doc.setFillColor(194, 65, 12);
-    doc.roundedRect(x + 5, yy - 3.2, 14, 4.2, 1.5, 1.5, 'F');
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(255, 255, 255);
-    doc.text('Hari ' + (i + 1), x + 12, yy - 0.1, { align: 'center' });
-    doc.setFontSize(8.5); doc.setTextColor(...ink);
-    doc.text(j.mapel, x + 22, yy);
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
-    doc.text(j.tgl, x + w - 6, yy, { align: 'right' });
-  });
-
-  // Kredensial
-  doc.setDrawColor(...ink);
-  doc.setLineWidth(0.3);
-  doc.roundedRect(x + 3, y + 61, w - 6, 17, 1.5, 1.5, 'S');
-  [['Username (NISN)', s.nisn, [4, 120, 87]], ['Password', s.password || s.nisn, [180, 83, 9]]].forEach((c, i) => {
-    const yy = y + 67 + i * 6.5;
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...ink);
-    doc.text(c[0], x + 6, yy);
-    doc.text(':', x + 38, yy);
-    doc.setFont('courier', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...c[2]);
-    doc.text(c[1], x + 41, yy);
-  });
-}
-
-// ----- Daftar hadir: satu halaman per sekolah + gelombang + sesi + hari -----
-async function buatPdfHadir(list, onProgress) {
-  const doc = newDoc();
-  const groups = new Map();
-  list.forEach(s => {
-    const key = [s.namaSekolah, s.kelas, s.gelombang, s.sesi].join('|');
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(s);
-  });
-
-  const total = [...groups.values()].length;
-  let idx = 0, first = true;
-  for (const siswa of groups.values()) {
-    const s0 = siswa[0];
-    const info = infoSiswa(s0);
-    for (let h = 0; h < info.hari.length; h++) {
-      if (!first) doc.addPage();
-      first = false;
-      drawHalamanHadir(doc, {
-        namaSekolah: s0.namaSekolah,
-        kelas: info.kelas,
-        sesi: s0.sesi,
-        jam: info.jam,
-        mapel: config.mapel[h] || '-',
-        tgl: info.hari[h].tgl,
-        siswa: siswa
+    function loadLogo() {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth;
+          c.height = img.naturalHeight;
+          c.getContext('2d').drawImage(img, 0, 0);
+          resolve(c.toDataURL('image/png'));
+        };
+        img.onerror = () => resolve(null);
+        img.src = 'logo.png';
       });
-      await tick();
     }
-    idx++;
-    if (idx % 20 === 0) onProgress(idx / total, 'Membuat daftar hadir ' + idx + ' dari ' + total + ' kelompok...');
-  }
-  return doc.output('blob');
-}
 
-function drawHalamanHadir(doc, g) {
-  const L = 15;
-
-  doc.setTextColor(0, 0, 0);
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
-  doc.text('DAFTAR HADIR PESERTA', 105, 16, { align: 'center' });
-  doc.text('ASESMEN STANDAR SISWA KOTA SEMARANG', 105, 22, { align: 'center' });
-  doc.text('TAHUN 2026', 105, 28, { align: 'center' });
-  if (logoData) doc.addImage(logoData, 'PNG', L, 10, 18, 18);
-
-  doc.setFontSize(9.5);
-  const meta = [
-    ['SEKOLAH', g.namaSekolah, 'SESI', g.sesi],
-    ['MATA PELAJARAN', g.mapel, 'PUKUL', g.jam],
-    ['TANGGAL', g.tgl, 'KELAS', String(g.kelas)]
-  ];
-  meta.forEach((m, i) => {
-    const y = 42 + i * 8;
-    doc.text(m[0], L, y);
-    doc.text(':', L + 42, y);
-    doc.setFont('helvetica', 'normal');
-    doc.text(potong(doc, m[1], 90), L + 45, y);
-    doc.line(L + 45, y + 1.2, L + 105, y + 1.2);
-    doc.setFont('helvetica', 'bold');
-
-    doc.text(m[2], 120, y);
-    doc.text(':', 136, y);
-    doc.setFont('helvetica', 'normal');
-    doc.text(potong(doc, m[3], 40), 139, y);
-    doc.line(139, y + 1.2, L + 180, y + 1.2);
-    doc.setFont('helvetica', 'bold');
-  });
-
-  doc.autoTable({
-    startY: 68,
-    margin: { left: L, right: 15 },
-    head: [['No.', 'NISN', 'Nama Peserta', 'Tanda Tangan']],
-    body: g.siswa.map((st, i) => [i + 1, st.nisn, st.namaMurid, '']),
-    theme: 'grid',
-    headStyles: { fillColor: [2, 132, 199], textColor: 255, halign: 'center', fontStyle: 'bold' },
-    styles: { fontSize: 9, cellPadding: 2, minCellHeight: 7, lineColor: 0, lineWidth: 0.2, textColor: 0 },
-    columnStyles: {
-      0: { halign: 'center', cellWidth: 12 },
-      1: { halign: 'center', cellWidth: 35 },
-      3: { cellWidth: 50 }
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     }
-  });
 
-  let y = doc.lastAutoTable.finalY + 8;
-  if (y > 240) { doc.addPage(); y = 20; }
+    // Membuat elemen dengan teks aman (data Excel tidak dimasukkan sebagai HTML)
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
 
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
-  ['Jumlah Peserta yang Seharusnya Hadir', 'Jumlah Peserta yang Tidak Hadir', 'Jumlah Peserta Hadir'].forEach((t, i) => {
-    doc.text(t, L, y + i * 6);
-    doc.text(': ______ peserta', L + 70, y + i * 6);
-  });
+    // ============================================================
+    // PILIH / SERET FILE
+    // ============================================================
+    function refreshFileMeta() {
+      $('dropZone').classList.remove('has-error');
+      $('fileMetaDisplay').textContent = selectedFile
+        ? formatFileSize(selectedFile.size) + ' - siap diproses'
+        : DEFAULT_FILE_META;
+    }
 
-  doc.text('Proktor', 120, y);
-  doc.text('Pengawas', 165, y);
-  doc.text('(................)', 115, y + 22);
-  doc.text('(................)', 160, y + 22);
-  doc.text('NIP.', 115, y + 27);
-  doc.text('NIP.', 160, y + 27);
-}
-</script>
+    function showFileError(message) {
+      $('dropZone').classList.add('has-error');
+      $('fileMetaDisplay').textContent = message;
+      setTimeout(refreshFileMeta, 3500);
+    }
+
+    function setSelectedFile(file) {
+      if (!file) return;
+      if (!/\.(xlsx|xls)$/i.test(file.name)) {
+        showFileError('Format tidak didukung. Gunakan file .xlsx atau .xls.');
+        return;
+      }
+      if (!config) {
+        showFileError('Konfigurasi belum termuat. Muat ulang halaman.');
+        return;
+      }
+      selectedFile = file;
+      fileName = file.name;
+      $('fileNameDisplay').textContent = file.name;
+      $('dropZone').classList.add('has-file');
+      $('step2').classList.add('done');
+      refreshFileMeta();
+      runCheck();
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      setSelectedFile(file);
+      if (file && selectedFile !== file) event.target.value = '';
+    }
+
+    // ============================================================
+    // PERIKSA DATA
+    // ============================================================
+    function setCheckState(state) {
+      const hint = $('checkHint');
+      const panel = $('checkPanel');
+      $('step3').classList.remove('done');
+      panel.replaceChildren();
+
+      if (state === 'idle') {
+        hint.classList.remove('hidden');
+        panel.className = 'check hidden';
+        return;
+      }
+      hint.classList.add('hidden');
+      panel.className = 'check';
+
+      if (state === 'checking') {
+        const busy = el('div', 'check-busy');
+        const dots = el('div', 'fill-row mini');
+        for (let i = 0; i < 5; i++) dots.appendChild(el('span'));
+        dots.setAttribute('aria-hidden', 'true');
+        busy.appendChild(dots);
+        busy.appendChild(el('span', '', 'Memeriksa data peserta...'));
+        panel.appendChild(busy);
+      }
+    }
+
+    async function runCheck() {
+      const token = ++checkToken;
+      checkOk = false;
+      siswaSiap = [];
+      $('btnGenerate').disabled = true;
+      setCheckState('checking');
+
+      try {
+        const buf = await selectedFile.arrayBuffer();
+        if (token !== checkToken) return;
+
+        const wb = XLSX.read(buf, { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: false });
+        if (rows.length < 2) throw new Error('File kosong atau tidak memiliki data siswa.');
+
+        const hasil = olahData(rows);
+        if (token !== checkToken) return;
+        if (hasil.siswa.length === 0) throw new Error('Tidak ada data siswa yang valid ditemukan.');
+
+        siswaSiap = hasil.siswa;
+        renderCheckResult(hasil);
+        checkOk = true;
+        $('btnGenerate').disabled = false;
+        $('step3').classList.add('done');
+      } catch (e) {
+        if (token !== checkToken) return;
+        renderCheckError(e.message || 'File tidak dapat dibaca.');
+      }
+    }
+
+    function renderCheckError(message) {
+      checkOk = false;
+      const panel = $('checkPanel');
+      $('checkHint').classList.add('hidden');
+      $('step3').classList.remove('done');
+      $('btnGenerate').disabled = true;
+      panel.className = 'check check-error';
+      panel.replaceChildren();
+      panel.appendChild(el('strong', '', 'Data belum bisa diproses'));
+      panel.appendChild(el('p', '', message.replace(/^Error:\s*/, '') + ' Perbaiki file, lalu pilih ulang.'));
+    }
+
+    function renderCheckResult(hasil) {
+      const panel = $('checkPanel');
+      panel.className = 'check';
+      panel.replaceChildren();
+
+      // Angka ringkas
+      const sekolah = new Set(hasil.siswa.map(s => s.namaSekolah));
+      const stats = el('div', 'check-stats');
+      [[hasil.siswa.length, 'siswa'], [sekolah.size, 'sekolah']].forEach(item => {
+        const box = el('div', 'stat');
+        box.appendChild(el('strong', '', String(item[0])));
+        box.appendChild(el('span', '', item[1]));
+        stats.appendChild(box);
+      });
+      panel.appendChild(stats);
+
+      // Per gelombang
+      const perGel = {};
+      hasil.siswa.forEach(s => perGel[s.gelombang] = (perGel[s.gelombang] || 0) + 1);
+      const list = el('ul', 'check-gel');
+      Object.keys(perGel).sort().forEach(g => {
+        const li = el('li');
+        li.appendChild(document.createTextNode('Gelombang ' + g + ' (kelas ' + config.gelombang[g].kelas + '): ' + perGel[g] + ' siswa '));
+        li.appendChild(el('span', '', config.gelombang[g].rentang));
+        list.appendChild(li);
+      });
+      panel.appendChild(list);
+
+      if (hasil.nisnDiperbaiki) {
+        panel.appendChild(el('p', 'check-note', 'NISN pada ' + hasil.nisnDiperbaiki + ' siswa dilengkapi angka 0 di depan agar menjadi ' + config.panjangNisn + ' digit.'));
+      }
+
+      // Catatan
+      const head = el('div', 'check-head');
+      if (hasil.catatan.length === 0) {
+        head.classList.add('good');
+        head.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7.5"/></svg>';
+        head.appendChild(el('span', '', 'Tidak ada masalah ditemukan. Data siap dibuat.'));
+        panel.appendChild(head);
+        return;
+      }
+
+      const dilewati = hasil.catatan.filter(c => c.jenis === 'dilewati').length;
+      const ditolak = hasil.catatan.filter(c => c.jenis === 'ditolak').length;
+      let judul = hasil.catatan.length + ' catatan perlu dicek';
+      if (dilewati || ditolak) judul += ' (' + (dilewati + ditolak) + ' baris tidak dibuatkan kartu)';
+      head.appendChild(el('span', '', judul));
+      panel.appendChild(head);
+
+      const ul = el('ul', 'check-list');
+      hasil.catatan.slice(0, 200).forEach(c => {
+        const li = el('li');
+        const label = c.jenis === 'cek' ? 'Cek' : c.jenis === 'dilewati' ? 'Dilewati' : 'Ditolak';
+        li.appendChild(el('span', 'tag ' + (c.jenis === 'cek' ? 'tag-warn' : 'tag-skip'), label));
+        li.appendChild(el('span', '', 'Baris ' + c.baris + (c.nama ? ' (' + c.nama + ')' : '') + ': ' + c.pesan));
+        ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+
+      if (hasil.catatan.length > 200) {
+        panel.appendChild(el('p', 'check-more', 'Menampilkan 200 dari ' + hasil.catatan.length + ' catatan.'));
+      }
+    }
+
+    // ============================================================
+    // BACA & OLAH EXCEL
+    // ============================================================
+    function olahData(rows) {
+      const siswa = [];
+      const catatan = [];
+      const nisnTerlihat = {};
+      let nisnDiperbaiki = 0;
+
+      for (let i = 1; i < rows.length; i++) {
+        const r = [0, 1, 2, 3, 4, 5].map(k => String((rows[i] || [])[k] ?? '').trim());
+        const baris = i + 1;
+        if (r.every(c => c === '')) continue;
+
+        if (!r[1] || !r[2]) {
+          catatan.push({ baris, nama: r[1], jenis: 'dilewati', pesan: 'Nama murid atau NISN kosong.' });
+          continue;
+        }
+
+        const n = normalisasiNisn(r[2]);
+        if (n.diperbaiki) nisnDiperbaiki++;
+
+        const s = {
+          namaSekolah: r[0] || '-',
+          namaMurid: r[1],
+          nisn: n.nisn,
+          kelas: r[3],
+          gelombang: (r[4].match(/\d+/) || [''])[0],
+          sesi: (r[5].match(/\d+/) || [''])[0]
+        };
+        const g = config.gelombang[s.gelombang];
+
+        let tolak = null;
+        if (!n.valid) tolak = 'NISN "' + n.nisn + '" tidak valid (harus ' + config.panjangNisn + ' digit).';
+        else if (!g) tolak = 'Gelombang "' + r[4] + '" tidak dikenal.';
+        else if (!config.sesi[s.sesi]) tolak = 'Sesi "' + r[5] + '" tidak dikenal (1 sampai ' + config.sesiMaksimal + ').';
+
+        if (tolak) {
+          catatan.push({ baris, nama: r[1], jenis: 'ditolak', pesan: tolak });
+          continue;
+        }
+
+        if (nisnTerlihat[n.nisn]) {
+          catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'NISN sama dengan baris ' + nisnTerlihat[n.nisn] + '.' });
+        } else {
+          nisnTerlihat[n.nisn] = baris;
+        }
+
+        const kelasAngka = (r[3].match(/^\s*(\d+)/) || [])[1];
+        if (!kelasAngka) {
+          catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'Kelas kosong atau tidak dikenali.' });
+        } else if (kelasAngka !== g.kelas) {
+          catatan.push({ baris, nama: r[1], jenis: 'cek', pesan: 'Kelas ' + r[3] + ' tidak sesuai gelombang ' + s.gelombang + ' (kelas ' + g.kelas + ').' });
+        }
+
+        siswa.push(s);
+      }
+      return { siswa, catatan, nisnDiperbaiki };
+    }
+
+    function normalisasiNisn(v) {
+      let s = String(v ?? '').trim().replace(/^'/, '').replace(/\s+/g, '').replace(/\.0+$/, '');
+      let diperbaiki = false;
+      if (/^\d+$/.test(s) && s.length < config.panjangNisn) {
+        s = s.padStart(config.panjangNisn, '0');
+        diperbaiki = true;
+      }
+      return { nisn: s, valid: new RegExp('^\\d{' + config.panjangNisn + '}$').test(s), diperbaiki };
+    }
+
+    // ============================================================
+    // GENERATE: SIMPAN KE DATABASE LALU BUAT PDF
+    // ============================================================
+    function startGeneration() {
+      if (!checkOk || !siswaSiap.length) return;
+
+      $('uploadSection').classList.add('hidden');
+      $('resultSection').classList.add('hidden');
+      $('loadingSection').classList.remove('hidden');
+      setProgress(0, 'Menyimpan data ke database...');
+
+      generate().catch(e => {
+        $('loadingSection').classList.add('hidden');
+        $('uploadSection').classList.remove('hidden');
+        alert('Gagal memproses file: ' + (e.message || e));
+      });
+    }
+
+    async function generate() {
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'save', namaFile: fileName, students: siswaSiap })
+      });
+      const save = await res.json();
+      if (!save.success) throw new Error(save.message);
+
+      setProgress(5, 'Membuat PDF kartu login...');
+      const blobKartu = await buatPdfKartu(siswaSiap, (p, t) => setProgress(5 + p * 0.45, t));
+
+      setProgress(50, 'Membuat PDF daftar hadir...');
+      const blobHadir = await buatPdfHadir(siswaSiap, (p, t) => setProgress(50 + p * 0.45, t));
+
+      setProgress(100, 'Selesai.');
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
+      if (urlKartu) URL.revokeObjectURL(urlKartu);
+      if (urlHadir) URL.revokeObjectURL(urlHadir);
+      urlKartu = URL.createObjectURL(blobKartu);
+      urlHadir = URL.createObjectURL(blobHadir);
+
+      $('btnDownloadPdf').href = urlKartu;
+      $('btnDownloadPdf').download = 'Kartu_Login_ASSIKS_2026_' + stamp + '.pdf';
+      $('btnDownloadHadir').href = urlHadir;
+      $('btnDownloadHadir').download = 'Daftar_Hadir_ASSIKS_2026_' + stamp + '.pdf';
+
+      let pesan = 'Berhasil membuat ' + save.saved + ' kartu login siswa.';
+      if (save.ditolak && save.ditolak.length) pesan += ' ' + save.ditolak.length + ' baris ditolak server.';
+      $('resultCount').textContent = pesan;
+
+      $('loadingSection').classList.add('hidden');
+      $('resultSection').classList.remove('hidden');
+    }
+
+    function setProgress(persen, teks) {
+      $('progressBar').style.width = persen + '%';
+      $('loadingStatus').textContent = teks;
+    }
+
+    function resetApp() {
+      checkToken++;
+      selectedFile = null;
+      fileName = '';
+      siswaSiap = [];
+      checkOk = false;
+      $('excelFile').value = '';
+      $('fileNameDisplay').textContent = DEFAULT_FILE_LABEL;
+      refreshFileMeta();
+      $('dropZone').classList.remove('has-file', 'has-error', 'is-drag');
+      $('step1').classList.remove('done');
+      $('step2').classList.remove('done');
+      setCheckState('idle');
+      $('btnGenerate').disabled = true;
+      $('resultSection').classList.add('hidden');
+      $('loadingSection').classList.add('hidden');
+      $('uploadSection').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function downloadExcelTemplate() {
+      const link = document.createElement('a');
+      link.href = 'https://docs.google.com/spreadsheets/d/1T2FlGebI_knTAE16UMWiHmHsq_aVOFVx/export?format=xlsx';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      $('step1').classList.add('done');
+    }
+
+    // ============================================================
+    // SERET & LEPAS FILE
+    // ============================================================
+    (function setupDragDrop() {
+      const dz = $('dropZone');
+
+      ['dragenter', 'dragover'].forEach(type => {
+        dz.addEventListener(type, e => {
+          e.preventDefault();
+          dz.classList.add('is-drag');
+        });
+      });
+      dz.addEventListener('dragleave', e => {
+        e.preventDefault();
+        dz.classList.remove('is-drag');
+      });
+      dz.addEventListener('drop', e => {
+        e.preventDefault();
+        dz.classList.remove('is-drag');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        setSelectedFile(file);
+      });
+
+      // Cegah browser membuka file jika terlepas di luar kotak unggah
+      window.addEventListener('dragover', e => e.preventDefault());
+      window.addEventListener('drop', e => e.preventDefault());
+    })();
+
+    // ============================================================
+    // JADWAL & HELPER PDF
+    // ============================================================
+    function infoSiswa(s) {
+      const g = config.gelombang[s.gelombang];
+      return {
+        jam: config.sesi[s.sesi],
+        kelas: g.kelas,
+        hari: g.hari,
+        jadwal: g.hari.map((h, i) => ({ mapel: config.mapel[i] || '-', tgl: h.nama + ', ' + h.tgl }))
+      };
+    }
+
+    function potong(doc, teks, maks) {
+      let t = String(teks || '');
+      if (doc.getTextWidth(t) <= maks) return t;
+      while (t.length && doc.getTextWidth(t + '...') > maks) t = t.slice(0, -1);
+      return t + '...';
+    }
+
+    function newDoc() {
+      const { jsPDF } = window.jspdf;
+      return new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    }
+
+    // ----- Kartu login: 2 kolom x 3 baris per halaman -----
+    async function buatPdfKartu(list, onProgress) {
+      const doc = newDoc();
+      const W = 96, H = 88, M = 7, G = 4;
+
+      for (let i = 0; i < list.length; i++) {
+        const slot = i % 6;
+        if (i > 0 && slot === 0) {
+          doc.addPage();
+          await tick();
+        }
+        if (i % 60 === 0) onProgress(i / list.length, 'Membuat kartu ' + (i + 1) + ' dari ' + list.length + '...');
+
+        const col = slot % 2, row = Math.floor(slot / 2);
+        drawKartu(doc, list[i], M + col * (W + G), M + row * (H + G), W, H);
+      }
+      return doc.output('blob');
+    }
+
+    function drawKartu(doc, s, x, y, w, h) {
+      const info = infoSiswa(s);
+      const ink = [28, 25, 23], muted = [120, 113, 108];
+
+      doc.setDrawColor(...ink);
+      doc.setLineWidth(0.4);
+      doc.roundedRect(x, y, w, h, 2, 2, 'S');
+
+      // Header
+      if (logoData) doc.addImage(logoData, 'PNG', x + 3, y + 3, 13, 13);
+      doc.setTextColor(...ink);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+      doc.text('ASSIKS 2026', x + 18, y + 7);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor(...muted);
+      doc.text('Asesmen Standar Siswa Kota Semarang', x + 18, y + 10.5);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(...ink);
+      doc.text(potong(doc, s.namaSekolah, w - 22), x + 18, y + 15.5);
+      doc.setDrawColor(249, 115, 22); doc.setLineWidth(0.9);
+      doc.line(x, y + 18.5, x + w, y + 18.5);
+
+      // Data murid
+      const baris = (label, nilai, yy) => {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...muted);
+        doc.text(label, x + 4, yy);
+        doc.text(':', x + 30, yy);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
+        doc.text(potong(doc, nilai, w - 36), x + 33, yy);
+      };
+      baris('Nama Murid', s.namaMurid, y + 24.5);
+      baris('Kelas', String(s.kelas), y + 30);
+      baris('Gel / Sesi', 'Gel. ' + s.gelombang + ' / Sesi ' + s.sesi + '   (' + info.jam + ' WIB)', y + 35.5);
+
+      // Jadwal ujian
+      doc.setFillColor(255, 247, 237);
+      doc.setDrawColor(253, 186, 116);
+      doc.setLineWidth(0.3);
+      doc.roundedRect(x + 3, y + 40, w - 6, 18, 1.5, 1.5, 'FD');
+      info.jadwal.forEach((j, i) => {
+        const yy = y + 45.5 + i * 6;
+        doc.setFillColor(194, 65, 12);
+        doc.roundedRect(x + 5, yy - 3.2, 14, 4.2, 1.5, 1.5, 'F');
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(6.5); doc.setTextColor(255, 255, 255);
+        doc.text('Hari ' + (i + 1), x + 12, yy - 0.1, { align: 'center' });
+        doc.setFontSize(8.5); doc.setTextColor(...ink);
+        doc.text(j.mapel, x + 22, yy);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5);
+        doc.text(j.tgl, x + w - 6, yy, { align: 'right' });
+      });
+
+      // Kredensial
+      doc.setDrawColor(...ink);
+      doc.setLineWidth(0.3);
+      doc.roundedRect(x + 3, y + 61, w - 6, 17, 1.5, 1.5, 'S');
+      [['Username (NISN)', s.nisn, [4, 120, 87]], ['Password', s.password || s.nisn, [180, 83, 9]]].forEach((c, i) => {
+        const yy = y + 67 + i * 6.5;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(7.5); doc.setTextColor(...ink);
+        doc.text(c[0], x + 6, yy);
+        doc.text(':', x + 38, yy);
+        doc.setFont('courier', 'bold'); doc.setFontSize(10.5); doc.setTextColor(...c[2]);
+        doc.text(c[1], x + 41, yy);
+      });
+    }
+
+    // ----- Daftar hadir: satu halaman per sekolah + gelombang + sesi + hari -----
+    async function buatPdfHadir(list, onProgress) {
+      const doc = newDoc();
+      const groups = new Map();
+      list.forEach(s => {
+        const key = [s.namaSekolah, s.kelas, s.gelombang, s.sesi].join('|');
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(s);
+      });
+
+      const total = groups.size;
+      let idx = 0, first = true;
+      for (const siswa of groups.values()) {
+        const s0 = siswa[0];
+        const info = infoSiswa(s0);
+        for (let h = 0; h < info.hari.length; h++) {
+          if (!first) doc.addPage();
+          first = false;
+          drawHalamanHadir(doc, {
+            namaSekolah: s0.namaSekolah,
+            kelas: info.kelas,
+            sesi: s0.sesi,
+            jam: info.jam,
+            mapel: config.mapel[h] || '-',
+            tgl: info.hari[h].tgl,
+            siswa: siswa
+          });
+          await tick();
+        }
+        idx++;
+        if (idx % 20 === 0) onProgress(idx / total, 'Membuat daftar hadir ' + idx + ' dari ' + total + ' kelompok...');
+      }
+      return doc.output('blob');
+    }
+
+    function drawHalamanHadir(doc, g) {
+      const L = 15;
+
+      doc.setTextColor(0, 0, 0);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
+      doc.text('DAFTAR HADIR PESERTA', 105, 16, { align: 'center' });
+      doc.text('ASESMEN STANDAR SISWA KOTA SEMARANG', 105, 22, { align: 'center' });
+      doc.text('TAHUN 2026', 105, 28, { align: 'center' });
+      if (logoData) doc.addImage(logoData, 'PNG', L, 10, 18, 18);
+
+      doc.setFontSize(9.5);
+      const meta = [
+        ['SEKOLAH', g.namaSekolah, 'SESI', g.sesi],
+        ['MATA PELAJARAN', g.mapel, 'PUKUL', g.jam],
+        ['TANGGAL', g.tgl, 'KELAS', String(g.kelas)]
+      ];
+      meta.forEach((m, i) => {
+        const y = 42 + i * 8;
+        doc.text(m[0], L, y);
+        doc.text(':', L + 42, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(potong(doc, m[1], 90), L + 45, y);
+        doc.line(L + 45, y + 1.2, L + 105, y + 1.2);
+        doc.setFont('helvetica', 'bold');
+
+        doc.text(m[2], 120, y);
+        doc.text(':', 136, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(potong(doc, m[3], 40), 139, y);
+        doc.line(139, y + 1.2, L + 180, y + 1.2);
+        doc.setFont('helvetica', 'bold');
+      });
+
+      doc.autoTable({
+        startY: 68,
+        margin: { left: L, right: 15 },
+        head: [['No.', 'NISN', 'Nama Peserta', 'Tanda Tangan']],
+        body: g.siswa.map((st, i) => [i + 1, st.nisn, st.namaMurid, '']),
+        theme: 'grid',
+        headStyles: { fillColor: [2, 132, 199], textColor: 255, halign: 'center', fontStyle: 'bold' },
+        styles: { fontSize: 9, cellPadding: 2, minCellHeight: 7, lineColor: 0, lineWidth: 0.2, textColor: 0 },
+        columnStyles: {
+          0: { halign: 'center', cellWidth: 12 },
+          1: { halign: 'center', cellWidth: 35 },
+          3: { cellWidth: 50 }
+        }
+      });
+
+      let y = doc.lastAutoTable.finalY + 8;
+      if (y > 240) { doc.addPage(); y = 20; }
+
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+      ['Jumlah Peserta yang Seharusnya Hadir', 'Jumlah Peserta yang Tidak Hadir', 'Jumlah Peserta Hadir'].forEach((t, i) => {
+        doc.text(t, L, y + i * 6);
+        doc.text(': ______ peserta', L + 70, y + i * 6);
+      });
+
+      doc.text('Proktor', 120, y);
+      doc.text('Pengawas', 165, y);
+      doc.text('(................)', 115, y + 22);
+      doc.text('(................)', 160, y + 22);
+      doc.text('NIP.', 115, y + 27);
+      doc.text('NIP.', 160, y + 27);
+    }
+  </script>
 </body>
 </html>
