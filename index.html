@@ -18,8 +18,7 @@
   .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; margin-bottom:18px; }
   .card h2 { font-size:17px; margin:0 0 6px; }
   .card p { margin:0 0 12px; color:var(--muted); font-size:14px; }
-  label { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
-  input[type=email], input[type=password], input[type=file] { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  input[type=file] { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
   button, .btn { font:inherit; font-weight:600; border:0; border-radius:9px; padding:11px 18px; cursor:pointer; background:var(--orange); color:var(--ink); text-decoration:none; display:inline-block; }
   button.alt, .btn.alt { background:#fff; border:1px solid var(--line); }
   button:disabled { background:#eee; color:#999; cursor:not-allowed; }
@@ -53,65 +52,48 @@
 
 <main class="wrap">
 
-  <!-- LOGIN -->
-  <section id="loginCard" class="card">
-    <h2>Login admin</h2>
-    <p>Masuk untuk menyimpan data dan membuat kartu login.</p>
-    <label for="email">Email</label>
-    <input type="email" id="email" autocomplete="username">
-    <label for="password">Password</label>
-    <input type="password" id="password" autocomplete="current-password">
-    <div class="actions"><button id="btnLogin" onclick="login()">Masuk</button></div>
-    <div id="loginMsg" class="msg err hidden"></div>
+  <section class="card">
+    <h2><span class="step-no">1</span>Unduh format Excel</h2>
+    <p>Gunakan format tabel sesuai template agar data peserta terbaca dengan benar.</p>
+    <a class="btn alt" href="https://docs.google.com/spreadsheets/d/1T2FlGebI_knTAE16UMWiHmHsq_aVOFVx/export?format=xlsx" target="_blank" rel="noopener">Download Format Excel</a>
   </section>
 
-  <!-- APLIKASI -->
-  <div id="appArea" class="hidden">
+  <section class="card">
+    <h2><span class="step-no">2</span>Unggah file data peserta</h2>
+    <p>Pilih file .xlsx atau .xls yang sudah diisi sesuai format.</p>
+    <input type="file" id="excelFile" accept=".xlsx,.xls" onchange="handleFile(event)">
+    <div id="fileMsg" class="msg hidden"></div>
+  </section>
 
-    <section class="card">
-      <h2><span class="step-no">1</span>Unduh format Excel</h2>
-      <p>Gunakan format tabel sesuai template agar data peserta terbaca dengan benar.</p>
-      <a class="btn alt" href="https://docs.google.com/spreadsheets/d/1T2FlGebI_knTAE16UMWiHmHsq_aVOFVx/export?format=xlsx" target="_blank" rel="noopener">Download Format Excel</a>
-    </section>
+  <section id="previewCard" class="card hidden">
+    <h2><span class="step-no">3</span>Periksa data</h2>
+    <div class="stats">
+      <div><strong id="stSiswa">0</strong><span>siswa siap dibuat</span></div>
+      <div><strong id="stSekolah">0</strong><span>sekolah</span></div>
+      <div><strong id="stTolak">0</strong><span>baris dilewati / ditolak</span></div>
+    </div>
+    <div id="stGel" class="msg"></div>
+    <div id="stNisn" class="msg"></div>
+    <div id="warnList" class="warn hidden"></div>
+  </section>
 
-    <section class="card">
-      <h2><span class="step-no">2</span>Unggah file data peserta</h2>
-      <p>Pilih file .xlsx atau .xls yang sudah diisi sesuai format.</p>
-      <input type="file" id="excelFile" accept=".xlsx,.xls" onchange="handleFile(event)">
-      <div id="fileMsg" class="msg hidden"></div>
-    </section>
+  <section id="genCard" class="card hidden">
+    <h2><span class="step-no">4</span>Simpan &amp; buat PDF</h2>
+    <p>Data disimpan ke database, lalu kartu login dan daftar hadir dibuat di browser.</p>
+    <button id="btnGenerate" onclick="generate()" disabled>Generate Kartu Login &amp; Daftar Hadir</button>
+    <div class="bar hidden" id="barWrap"><i id="bar"></i></div>
+    <div id="genMsg" class="msg"></div>
+    <div id="results" class="actions hidden">
+      <a id="linkKartu" class="btn" download>Download Kartu PDF</a>
+      <a id="linkHadir" class="btn alt" download>Download Daftar Hadir</a>
+      <button class="alt" onclick="resetApp()">Upload File Lain</button>
+    </div>
+  </section>
 
-    <section id="previewCard" class="card hidden">
-      <h2><span class="step-no">3</span>Periksa data</h2>
-      <div class="stats">
-        <div><strong id="stSiswa">0</strong><span>siswa siap dibuat</span></div>
-        <div><strong id="stSekolah">0</strong><span>sekolah</span></div>
-        <div><strong id="stTolak">0</strong><span>baris dilewati / ditolak</span></div>
-      </div>
-      <div id="stGel" class="msg"></div>
-      <div id="stNisn" class="msg"></div>
-      <div id="warnList" class="warn hidden"></div>
-    </section>
-
-    <section id="genCard" class="card hidden">
-      <h2><span class="step-no">4</span>Simpan &amp; buat PDF</h2>
-      <p>Data disimpan ke database, lalu kartu login dan daftar hadir dibuat di browser.</p>
-      <button id="btnGenerate" onclick="generate()" disabled>Generate Kartu Login &amp; Daftar Hadir</button>
-      <div class="bar hidden" id="barWrap"><i id="bar"></i></div>
-      <div id="genMsg" class="msg"></div>
-      <div id="results" class="actions hidden">
-        <a id="linkKartu" class="btn" download>Download Kartu PDF</a>
-        <a id="linkHadir" class="btn alt" download>Download Daftar Hadir</a>
-        <button class="alt" onclick="resetApp()">Upload File Lain</button>
-      </div>
-    </section>
-
-  </div>
 </main>
 
 <footer>&copy; 2026 Pemerintah Kota Semarang - ASSIKS</footer>
 
-<!-- Library: versi dikunci -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -121,15 +103,12 @@
 // KONFIGURASI
 // ============================================================
 const CONFIG = {
-  SUPABASE_URL: 'https://icbefbsmiicnvmlvpjkm.supabase.co',
-  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljYmVmYnNtaWljbnZtbHZwamttIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NzI3NzYsImV4cCI6MjExNDE0ODc3Nn0.2TSaAdn0Ca-Rrd8_BnGw7ecmJU4Y0pgouMzeHcj3iiU',
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbx2G0N60BFhiKROKFvs_6fMdXPffq_ixPO6gd0FySmTIw9xzhQGCVlCjYI8c6l54Y4Ofg/exec'
 };
 
 // ============================================================
 // STATE
 // ============================================================
-let token = null;
 let config = null;      // jadwal dari Apps Script
 let logoData = null;    // data PNG logo untuk PDF
 let fileName = '';
@@ -148,7 +127,7 @@ const tick = () => new Promise(r => setTimeout(r, 0));
     config = await res.json();
     if (!config.success) throw new Error(config.message);
   } catch (e) {
-    showMsg('loginMsg', 'Gagal memuat konfigurasi jadwal: ' + e.message, true);
+    showMsg('fileMsg', 'Gagal memuat konfigurasi jadwal: ' + e.message, true);
   }
   logoData = await loadLogo();
 })();
@@ -176,41 +155,22 @@ function showMsg(id, text, isErr) {
 }
 
 // ============================================================
-// LOGIN (Supabase Auth)
-// ============================================================
-async function login() {
-  if (!config) return;
-  $('btnLogin').disabled = true;
-  try {
-    const res = await fetch(CONFIG.SUPABASE_URL + '/auth/v1/token?grant_type=password', {
-      method: 'POST',
-      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: $('email').value.trim(), password: $('password').value })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error('Email atau password salah.');
-    token = data.access_token;
-    $('loginCard').classList.add('hidden');
-    $('appArea').classList.remove('hidden');
-  } catch (e) {
-    showMsg('loginMsg', e.message, true);
-  } finally {
-    $('btnLogin').disabled = false;
-  }
-}
-
-// ============================================================
 // BACA & PERIKSA EXCEL
 // ============================================================
 async function handleFile(event) {
   const file = event.target.files[0];
   if (!file) return;
+  if (!config) {
+    showMsg('fileMsg', 'Konfigurasi jadwal belum termuat. Muat ulang halaman.', true);
+    return;
+  }
   if (!/\.(xlsx|xls)$/i.test(file.name)) {
     showMsg('fileMsg', 'Format tidak didukung. Gunakan .xlsx atau .xls.', true);
     return;
   }
   fileName = file.name;
   $('genMsg').textContent = '';
+  $('genMsg').classList.remove('err');
   $('results').classList.add('hidden');
   $('genCard').classList.add('hidden');
   showMsg('fileMsg', 'Membaca file ' + file.name + '...', false);
@@ -348,7 +308,7 @@ async function generate() {
     const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'save', token, namaFile: fileName, students: siswaSiap })
+      body: JSON.stringify({ action: 'save', namaFile: fileName, students: siswaSiap })
     });
     const save = await res.json();
     if (!save.success) throw new Error(save.message);
@@ -467,14 +427,14 @@ function drawKartu(doc, s, x, y, w, h) {
   doc.line(x, y + 18.5, x + w, y + 18.5);
 
   // Data murid
-  const baris = (label, nilai, yy, bold) => {
+  const baris = (label, nilai, yy) => {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...muted);
     doc.text(label, x + 4, yy);
     doc.text(':', x + 30, yy);
-    doc.setFont('helvetica', bold ? 'bold' : 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...ink);
     doc.text(potong(doc, nilai, w - 36), x + 33, yy);
   };
-  baris('Nama Murid', s.namaMurid, y + 24.5, true);
+  baris('Nama Murid', s.namaMurid, y + 24.5);
   baris('Kelas', String(s.kelas), y + 30);
   baris('Gel / Sesi', 'Gel. ' + s.gelombang + ' / Sesi ' + s.sesi + '   (' + info.jam + ' WIB)', y + 35.5);
 
@@ -546,9 +506,8 @@ async function buatPdfHadir(list, onProgress) {
 
 function drawHalamanHadir(doc, g) {
   const L = 15;
-  const ink = [0, 0, 0];
 
-  doc.setTextColor(...ink);
+  doc.setTextColor(0, 0, 0);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
   doc.text('DAFTAR HADIR PESERTA', 105, 16, { align: 'center' });
   doc.text('ASESMEN STANDAR SISWA KOTA SEMARANG', 105, 22, { align: 'center' });
