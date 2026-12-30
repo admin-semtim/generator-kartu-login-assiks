@@ -32,6 +32,8 @@
   .tabs button.on { background:var(--orange); color:var(--ink); border-color:var(--orange); }
   .hari-row { display:grid; grid-template-columns:64px 1fr 170px; gap:10px; align-items:center; margin-bottom:8px; }
   .pill { font-size:12px; font-weight:700; color:var(--orange-ink); background:var(--tint); border-radius:999px; padding:4px 10px; text-align:center; }
+  .gel-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .gel-head h3 { margin:0; }
   table { width:100%; border-collapse:collapse; font-size:13.5px; }
   th, td { text-align:left; padding:8px 10px; border-top:1px solid var(--line); vertical-align:top; }
   th { font-size:12px; color:var(--muted); font-weight:600; background:#fffaf6; border-top:0; position:sticky; top:0; }
@@ -90,11 +92,11 @@
     <section id="tab-monitor" class="tabpane hidden">
       <div class="card">
         <h2>Status pembuatan kartu</h2>
-        <p class="muted">Sekolah dihitung sudah jika kartu dan daftar hadir berhasil dibuat untuk gelombang tersebut.</p>
+        <p class="muted">Setiap kolom gelombang menunjukkan jumlah siswa yang kartunya sudah dibuat. Sekolah yang tidak punya peserta di gelombang tertentu tampil "Belum".</p>
         <div id="mRingkas" class="stats"></div>
         <div class="toolbar">
           <input type="search" id="mCari" placeholder="Cari nama sekolah atau NPSN" oninput="renderMonitor()">
-          <label class="cb"><input type="checkbox" id="mBelum" onchange="renderMonitor()"> Hanya yang belum lengkap</label>
+          <label class="cb"><input type="checkbox" id="mBelum" onchange="renderMonitor()"> Hanya yang belum ada kartu sama sekali</label>
           <button class="alt" onclick="exportMonitor()">Export Excel</button>
         </div>
         <div class="scroll">
@@ -110,8 +112,24 @@
     <section id="tab-jadwal" class="tabpane hidden">
       <div class="card">
         <h2>Jadwal per gelombang</h2>
-        <p class="muted">Tanggal dan mata pelajaran dipakai di kartu login dan daftar hadir.</p>
+        <p class="muted">Tanggal dan mata pelajaran dipakai di kartu login dan daftar hadir. Satu kelas boleh punya beberapa gelombang.</p>
         <div id="jadwalList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Tambah gelombang</h2>
+        <p class="muted">Kode gelombang harus sama dengan angka di kolom Gelombang file Excel, dan harus unik. Contoh: kelas 6 punya gelombang 3, 4, dan 5.</p>
+        <div class="grid">
+          <div><label for="gKode">Kode gelombang</label><input type="text" id="gKode" placeholder="contoh: 4"></div>
+          <div><label for="gKelas">Kelas</label><input type="text" id="gKelas" placeholder="contoh: 6"></div>
+        </div>
+        <div class="grid" style="margin-top:6px">
+          <div><label for="gMapel1">Hari 1 - mata pelajaran</label><input type="text" id="gMapel1" value="Matematika"></div>
+          <div><label for="gTgl1">Hari 1 - tanggal</label><input type="date" id="gTgl1"></div>
+          <div><label for="gMapel2">Hari 2 - mata pelajaran</label><input type="text" id="gMapel2" value="Bahasa Indonesia"></div>
+          <div><label for="gTgl2">Hari 2 - tanggal</label><input type="date" id="gTgl2"></div>
+        </div>
+        <div class="actions"><button onclick="tambahGelombang()">Tambah gelombang</button></div>
       </div>
 
       <div class="card">
@@ -316,6 +334,11 @@ function renderJadwal() {
   box.replaceChildren();
   inputRefs = {};
 
+  if (!jadwalGel.length) {
+    box.appendChild(el('p', { class: 'muted', text: 'Belum ada gelombang. Tambahkan lewat form di bawah.' }));
+    return;
+  }
+
   jadwalGel.forEach(g => {
     const rows = g.hari.map(h => {
       const mapel = el('input', { type: 'text', value: h.mapel, placeholder: 'Mata pelajaran' });
@@ -325,7 +348,10 @@ function renderJadwal() {
     });
 
     box.appendChild(el('div', { class: 'card', style: 'margin-bottom:12px' },
-      el('h3', { text: 'Gelombang ' + g.kode + ' · Kelas ' + g.kelas }),
+      el('div', { class: 'gel-head' },
+        el('h3', { text: 'Gelombang ' + g.kode + ' · Kelas ' + g.kelas }),
+        el('button', { class: 'danger', text: 'Hapus gelombang', onclick: () => hapusGelombang(g.kode) })
+      ),
       rows,
       el('div', { class: 'actions' },
         el('button', { text: 'Simpan gelombang ' + g.kode, onclick: () => simpanGelombang(g.kode) }))
@@ -344,6 +370,48 @@ async function simpanGelombang(kode) {
       await api('PATCH', 'jadwal_hari?id=eq.' + h.id, { mapel, tanggal }, 'return=minimal');
     }
     toast('Jadwal gelombang ' + kode + ' disimpan.');
+    await loadJadwal();
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+async function tambahGelombang() {
+  const kode = $('gKode').value.trim();
+  const kelas = $('gKelas').value.trim();
+  const m1 = $('gMapel1').value.trim();
+  const t1 = $('gTgl1').value;
+  const m2 = $('gMapel2').value.trim();
+  const t2 = $('gTgl2').value;
+
+  if (!/^\d+$/.test(kode)) return toast('Kode gelombang harus angka, misalnya 4.', true);
+  if (!/^\d+$/.test(kelas)) return toast('Kelas harus angka, misalnya 6.', true);
+  if (!m1 || !m2 || !t1 || !t2) return toast('Mata pelajaran dan tanggal kedua hari wajib diisi.', true);
+  if (jadwalGel.some(g => g.kode === kode)) return toast('Kode gelombang ' + kode + ' sudah ada.', true);
+
+  try {
+    await api('POST', 'gelombang', { kode, kelas }, 'return=minimal');
+    await api('POST', 'jadwal_hari', [
+      { gelombang: kode, urut: 1, mapel: m1, tanggal: t1 },
+      { gelombang: kode, urut: 2, mapel: m2, tanggal: t2 }
+    ], 'return=minimal');
+    ['gKode', 'gKelas', 'gTgl1', 'gTgl2'].forEach(id => $(id).value = '');
+    toast('Gelombang ' + kode + ' ditambahkan.');
+    await loadJadwal();
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+async function hapusGelombang(kode) {
+  if (!confirm('Hapus gelombang ' + kode + ' beserta jadwal harinya?')) return;
+  try {
+    const dipakai = await api('GET', 'students?gelombang=eq.' + encodeURIComponent(kode) + '&select=id&limit=1');
+    if (dipakai.length) {
+      return toast('Gelombang ' + kode + ' sudah dipakai untuk membuat kartu, jadi tidak bisa dihapus.', true);
+    }
+    await api('DELETE', 'gelombang?kode=eq.' + encodeURIComponent(kode), undefined, 'return=minimal');
+    toast('Gelombang ' + kode + ' dihapus.');
     await loadJadwal();
   } catch (e) {
     toast(e.message, true);
@@ -392,7 +460,7 @@ function renderPreviewSesi() {
   const f = bacaFormSesi();
   const box = $('sesiPreview');
   box.replaceChildren();
-  if (!f.durasi_menit || !f.jumlah_sesi || isNaN(f.jam_mulai.length)) return;
+  if (!f.durasi_menit || !f.jumlah_sesi || !/^\d{2}:\d{2}$/.test(f.jam_mulai)) return;
 
   const rows = hitungSesi(f);
   box.appendChild(el('table', {},
@@ -547,7 +615,7 @@ function renderMonitor() {
     ...kodeGel.map(g => el('th', { text: 'Gel ' + g.kode + ' (kelas ' + g.kelas + ')' }))
   );
 
-  // Ringkasan
+  // Ringkasan per gelombang
   const ringkas = $('mRingkas');
   ringkas.replaceChildren();
   kodeGel.forEach(g => {
@@ -563,8 +631,8 @@ function renderMonitor() {
   body.replaceChildren();
   let no = 0;
   sekolahList.forEach(s => {
-    const belum = kodeGel.some(g => jumlahDi(s.id, g.kode) === 0);
-    if (hanyaBelum && !belum) return;
+    const belumSama = !kodeGel.some(g => jumlahDi(s.id, g.kode) > 0);
+    if (hanyaBelum && !belumSama) return;
     if (cari && !(s.nama.toLowerCase().includes(cari) || String(s.npsn || '').includes(cari))) return;
     no++;
     body.appendChild(el('tr', {},
@@ -600,7 +668,7 @@ function exportMonitor() {
   XLSX.writeFile(wb, 'Monitor_ASSIKS_' + new Date().toISOString().slice(0, 10) + '.xlsx');
 }
 
-// Sembunyikan panel input jam sesi saat nilai berubah
+// Pratinjau jam sesi ikut berubah saat input diubah
 document.querySelectorAll('#tab-jadwal .grid input').forEach(i => i.addEventListener('input', renderPreviewSesi));
 </script>
 </body>
