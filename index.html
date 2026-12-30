@@ -693,14 +693,14 @@
     // KONFIGURASI
     // ============================================================
     const CONFIG = {
-      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbx2G0N60BFhiKROKFvs_6fMdXPffq_ixPO6gd0FySmTIw9xzhQGCVlCjYI8c6l54Y4Ofg/exec'
+      APPS_SCRIPT_URL: 'https://script.google.com/macros/s/GANTI-ID/exec'
     };
 
     // ============================================================
     // STATE
     // ============================================================
     let config = null;          // jadwal, sesi, dan sekolah dari Apps Script
-    let sekolahSet = new Set(); // nama sekolah ter-normalisasi
+    let sekolahSet = new Set(); // nama sekolah ter-normalisasi yang sudah ada di master
     let logoData = null;
     let selectedFile = null;
     let fileName = '';
@@ -919,6 +919,13 @@
         panel.appendChild(el('p', 'check-note', 'NISN pada ' + hasil.nisnDiperbaiki + ' siswa dilengkapi angka 0 di depan agar menjadi ' + config.panjangNisn + ' digit.'));
       }
 
+      if (hasil.sekolahBaru.length) {
+        const daftar = hasil.sekolahBaru.slice(0, 10).join(', ') +
+          (hasil.sekolahBaru.length > 10 ? ' dan ' + (hasil.sekolahBaru.length - 10) + ' lainnya' : '');
+        panel.appendChild(el('p', 'check-note',
+          hasil.sekolahBaru.length + ' sekolah belum ada di master dan akan ditambahkan otomatis saat generate: ' + daftar + '.'));
+      }
+
       const head = el('div', 'check-head');
       if (hasil.catatan.length === 0) {
         head.classList.add('good');
@@ -957,6 +964,8 @@
       const siswa = [];
       const catatan = [];
       const nisnTerlihat = {};
+      const sekolahBaruSet = new Set();
+      const sekolahBaru = [];
       let nisnDiperbaiki = 0;
 
       for (let i = 1; i < rows.length; i++) {
@@ -973,7 +982,7 @@
         if (n.diperbaiki) nisnDiperbaiki++;
 
         const s = {
-          namaSekolah: r[0] || '-',
+          namaSekolah: r[0],
           namaMurid: r[1],
           nisn: n.nisn,
           kelas: r[3],
@@ -982,16 +991,22 @@
           ruang: r[6]
         };
         const g = config.gelombang[s.gelombang];
+        const kunciSekolah = normNama(r[0]);
 
         let tolak = null;
         if (!n.valid) tolak = 'NISN "' + n.nisn + '" tidak valid (harus ' + config.panjangNisn + ' digit).';
-        else if (!sekolahSet.has(normNama(r[0]))) tolak = 'Sekolah "' + r[0] + '" tidak ada di master. Minta admin menambahkannya.';
+        else if (!r[0] || r[0] === '-') tolak = 'Nama sekolah kosong.';
         else if (!g) tolak = 'Gelombang "' + r[4] + '" tidak dikenal.';
         else if (!config.sesi[s.sesi]) tolak = 'Sesi "' + r[5] + '" tidak dikenal (1 sampai ' + config.sesiMaksimal + ').';
 
         if (tolak) {
           catatan.push({ baris, nama: r[1], jenis: 'ditolak', pesan: tolak });
           continue;
+        }
+
+        if (!sekolahSet.has(kunciSekolah) && !sekolahBaruSet.has(kunciSekolah)) {
+          sekolahBaruSet.add(kunciSekolah);
+          sekolahBaru.push(r[0]);
         }
 
         if (nisnTerlihat[n.nisn]) {
@@ -1009,7 +1024,7 @@
 
         siswa.push(s);
       }
-      return { siswa, catatan, nisnDiperbaiki };
+      return { siswa, catatan, nisnDiperbaiki, sekolahBaru };
     }
 
     function normalisasiNisn(v) {
@@ -1072,6 +1087,7 @@
       $('btnDownloadHadir').download = 'Daftar_Hadir_ASSIKS_2026_' + stamp + '.pdf';
 
       let pesan = 'Berhasil membuat ' + save.saved + ' kartu login siswa.';
+      if (save.sekolahBaru) pesan += ' ' + save.sekolahBaru + ' sekolah baru ditambahkan ke master.';
       if (save.ditolak && save.ditolak.length) pesan += ' ' + save.ditolak.length + ' baris ditolak server.';
       $('resultCount').textContent = pesan;
 
