@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin ASSIKS 2026</title>
+<style>
+  :root { --orange:#f97316; --orange-ink:#c2410c; --ink:#1c1917; --muted:#6b625a; --line:#e7dfd7; --tint:#fff5ec; --ok:#047857; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#fbf8f5; font-size:14.5px; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:14px 24px; display:flex; align-items:center; gap:12px; }
+  header img { height:36px; }
+  header h1 { font-size:17px; margin:0; }
+  header small { color:var(--muted); }
+  header .sp { flex:1; }
+  main { max-width:1100px; margin:0 auto; padding:24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:18px; }
+  .card h2 { font-size:16px; margin:0 0 4px; }
+  .card h3 { font-size:15px; margin:0 0 10px; }
+  .muted { color:var(--muted); font-size:13px; margin:0 0 12px; }
+  label { display:block; font-size:12.5px; font-weight:600; margin:10px 0 4px; color:var(--muted); }
+  input { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; min-width:0; }
+  input[type=text], input[type=email], input[type=password], input[type=date], input[type=time], input[type=number], input[type=search] { width:100%; }
+  button { font:inherit; font-weight:600; border:0; border-radius:8px; padding:9px 16px; background:var(--orange); color:var(--ink); cursor:pointer; }
+  button.alt { background:#fff; border:1px solid var(--line); }
+  button.danger { background:#fff; color:var(--bad); border:1px solid #f1c6c6; padding:5px 10px; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:14px; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; align-items:center; }
+  .tabs { display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+  .tabs button { background:#fff; color:var(--muted); border:1px solid var(--line); }
+  .tabs button.on { background:var(--orange); color:var(--ink); border-color:var(--orange); }
+  .hari-row { display:grid; grid-template-columns:64px 1fr 170px; gap:10px; align-items:center; margin-bottom:8px; }
+  .pill { font-size:12px; font-weight:700; color:var(--orange-ink); background:var(--tint); border-radius:999px; padding:4px 10px; text-align:center; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:8px 10px; border-top:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; background:#fffaf6; border-top:0; position:sticky; top:0; }
+  .scroll { max-height:520px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+  .ok { color:var(--ok); font-weight:600; }
+  .no { color:#a59c93; }
+  .stats { display:flex; gap:24px; flex-wrap:wrap; margin:6px 0 14px; }
+  .stat strong { display:block; font-size:22px; }
+  .stat span { font-size:12.5px; color:var(--muted); }
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .toolbar input[type=search] { width:240px; }
+  .toolbar label.cb { display:flex; align-items:center; gap:6px; margin:0; font-weight:500; color:var(--ink); }
+  .toast { position:fixed; bottom:20px; right:20px; background:var(--ink); color:#fff; padding:10px 16px; border-radius:8px; font-size:13.5px; max-width:380px; z-index:9; }
+  .toast.err { background:var(--bad); }
+  .hidden { display:none !important; }
+  .login { max-width:380px; margin:60px auto; }
+  .err-text { color:var(--bad); font-size:13px; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+  <div>
+    <h1>Admin ASSIKS 2026</h1>
+    <small>Jadwal, jam sesi, master sekolah, dan monitor</small>
+  </div>
+  <span class="sp"></span>
+  <button id="btnLogout" class="alt hidden" onclick="logout()">Keluar</button>
+</header>
+
+<main>
+
+  <!-- LOGIN -->
+  <section id="loginCard" class="card login">
+    <h2>Login admin</h2>
+    <p class="muted">Masuk dengan akun admin Supabase.</p>
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="username">
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+    <div class="actions"><button id="btnLogin" onclick="login()">Masuk</button></div>
+    <div id="loginMsg" class="err-text hidden"></div>
+  </section>
+
+  <!-- APLIKASI -->
+  <div id="app" class="hidden">
+
+    <nav class="tabs">
+      <button data-tab="monitor" onclick="switchTab('monitor')">Monitor</button>
+      <button data-tab="jadwal" onclick="switchTab('jadwal')">Jadwal &amp; Sesi</button>
+      <button data-tab="sekolah" onclick="switchTab('sekolah')">Sekolah</button>
+    </nav>
+
+    <!-- ===== MONITOR ===== -->
+    <section id="tab-monitor" class="tabpane hidden">
+      <div class="card">
+        <h2>Status pembuatan kartu</h2>
+        <p class="muted">Sekolah dihitung sudah jika kartu dan daftar hadir berhasil dibuat untuk gelombang tersebut.</p>
+        <div id="mRingkas" class="stats"></div>
+        <div class="toolbar">
+          <input type="search" id="mCari" placeholder="Cari nama sekolah atau NPSN" oninput="renderMonitor()">
+          <label class="cb"><input type="checkbox" id="mBelum" onchange="renderMonitor()"> Hanya yang belum lengkap</label>
+          <button class="alt" onclick="exportMonitor()">Export Excel</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr id="mHead"><th>No</th><th>Sekolah</th><th>NPSN</th></tr></thead>
+            <tbody id="mBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== JADWAL & SESI ===== -->
+    <section id="tab-jadwal" class="tabpane hidden">
+      <div class="card">
+        <h2>Jadwal per gelombang</h2>
+        <p class="muted">Tanggal dan mata pelajaran dipakai di kartu login dan daftar hadir.</p>
+        <div id="jadwalList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Jam sesi</h2>
+        <p class="muted">Semua sesi berdurasi sama. Jeda ishoma berlaku setelah sesi yang ditentukan.</p>
+        <div class="grid">
+          <div><label for="sMulai">Jam mulai sesi 1</label><input type="time" id="sMulai"></div>
+          <div><label for="sDurasi">Durasi per sesi (menit)</label><input type="number" id="sDurasi" min="1"></div>
+          <div><label for="sJeda">Jeda antar sesi (menit)</label><input type="number" id="sJeda" min="0"></div>
+          <div><label for="sIshomaSetelah">Ishoma setelah sesi ke-</label><input type="number" id="sIshomaSetelah" min="1"></div>
+          <div><label for="sIshoma">Durasi ishoma (menit)</label><input type="number" id="sIshoma" min="0"></div>
+          <div><label for="sJumlah">Jumlah sesi per hari</label><input type="number" id="sJumlah" min="1" max="10"></div>
+        </div>
+        <div class="actions"><button onclick="simpanSesi()">Simpan jam sesi</button></div>
+        <h3 style="margin-top:18px">Pratinjau jam sesi</h3>
+        <div id="sesiPreview" class="scroll"></div>
+      </div>
+    </section>
+
+    <!-- ===== SEKOLAH ===== -->
+    <section id="tab-sekolah" class="tabpane hidden">
+      <div class="card">
+        <h2>Tambah sekolah</h2>
+        <p class="muted">Nama sekolah harus sama dengan kolom "Nama Sekolah" di file Excel peserta.</p>
+        <div class="grid">
+          <div><label for="sNama">Nama sekolah</label><input type="text" id="sNama"></div>
+          <div><label for="sNpsn">NPSN (opsional)</label><input type="text" id="sNpsn"></div>
+        </div>
+        <div class="actions"><button onclick="tambahSekolah()">Tambah sekolah</button></div>
+      </div>
+
+      <div class="card">
+        <h2>Import dari Excel</h2>
+        <p class="muted">Kolom A: Nama Sekolah, kolom B: NPSN. Baris pertama boleh berisi judul. Sekolah yang sudah ada dilewati.</p>
+        <input type="file" accept=".xlsx,.xls" onchange="importSekolah(event)">
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <h2 style="margin:0">Daftar sekolah</h2>
+          <span id="sTotal" class="muted" style="margin:0"></span>
+          <span style="flex:1"></span>
+          <input type="search" id="sCari" placeholder="Cari sekolah" oninput="renderSekolah()">
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>No</th><th>Nama sekolah</th><th>NPSN</th><th></th></tr></thead>
+            <tbody id="sBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+// ============================================================
+// KONFIGURASI (anon key boleh ada di frontend, data dilindungi RLS)
+// ============================================================
+const CONFIG = {
+  SUPABASE_URL: 'https://GANTI-PROJECT.supabase.co',
+  SUPABASE_ANON_KEY: 'GANTI-ANON-KEY'
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let token = null;
+let jadwalGel = [];       // gelombang + hari (untuk tab Jadwal)
+let inputRefs = {};       // referensi input per jadwal_hari.id
+let kodeGel = [];         // daftar gelombang (untuk monitor)
+let sekolahList = [];     // daftar sekolah
+let statusMap = {};       // school_id -> { gelombang -> baris v_status_sekolah }
+
+const $ = id => document.getElementById(id);
+
+// ============================================================
+// HELPER
+// ============================================================
+function el(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k === 'value') n.value = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  return n;
+}
+
+function norm(v) {
+  return String(v == null ? '' : v).trim().replace(/\s+/g, ' ').toUpperCase();
+}
+
+function waktu(iso) {
+  return new Date(iso).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+function toast(msg, isErr) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isErr ? ' err' : '');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add('hidden'), 4000);
+}
+
+async function api(method, path, body, prefer) {
+  const headers = {
+    apikey: CONFIG.SUPABASE_ANON_KEY,
+    Authorization: 'Bearer ' + token,
+    'Content-Type': 'application/json'
+  };
+  if (prefer) headers.Prefer = prefer;
+  const res = await fetch(CONFIG.SUPABASE_URL + '/rest/v1/' + path, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined
+  });
+  const text = await res.text();
+  if (!res.ok) {
+    let msg = text;
+    try { msg = JSON.parse(text).message || text; } catch (e) {}
+    if (res.status === 401 || /JWT/i.test(msg)) msg = 'Sesi habis. Muat ulang halaman lalu login lagi.';
+    throw new Error(msg);
+  }
+  return text ? JSON.parse(text) : null;
+}
+
+// ============================================================
+// LOGIN / LOGOUT
+// ============================================================
+async function login() {
+  $('loginMsg').classList.add('hidden');
+  $('btnLogin').disabled = true;
+  try {
+    const res = await fetch(CONFIG.SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: $('email').value.trim(), password: $('password').value })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error('Email atau password salah.');
+    token = data.access_token;
+    $('loginCard').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('btnLogout').classList.remove('hidden');
+    switchTab('monitor');
+  } catch (e) {
+    $('loginMsg').textContent = e.message;
+    $('loginMsg').classList.remove('hidden');
+  } finally {
+    $('btnLogin').disabled = false;
+  }
+}
+
+function logout() {
+  token = null;
+  $('app').classList.add('hidden');
+  $('btnLogout').classList.add('hidden');
+  $('loginCard').classList.remove('hidden');
+  $('password').value = '';
+}
+
+// ============================================================
+// NAVIGASI TAB
+// ============================================================
+const loaders = { monitor: loadMonitor, jadwal: loadJadwal, sekolah: loadSekolah };
+
+function switchTab(name) {
+  document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + name));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  loaders[name]().catch(e => toast(e.message, true));
+}
+
+// ============================================================
+// TAB JADWAL & SESI
+// ============================================================
+async function loadJadwal() {
+  const [gel, hari, sesi] = await Promise.all([
+    api('GET', 'gelombang?select=*&order=kode'),
+    api('GET', 'jadwal_hari?select=*&order=gelombang,urut'),
+    api('GET', 'pengaturan_sesi?id=eq.1&select=*')
+  ]);
+  jadwalGel = gel.map(g => ({ ...g, hari: hari.filter(h => h.gelombang === g.kode) }));
+  renderJadwal();
+  isiSesi(sesi[0]);
+}
+
+function renderJadwal() {
+  const box = $('jadwalList');
+  box.replaceChildren();
+  inputRefs = {};
+
+  jadwalGel.forEach(g => {
+    const rows = g.hari.map(h => {
+      const mapel = el('input', { type: 'text', value: h.mapel, placeholder: 'Mata pelajaran' });
+      const tgl = el('input', { type: 'date', value: h.tanggal });
+      inputRefs[h.id] = { mapel, tgl };
+      return el('div', { class: 'hari-row' }, el('span', { class: 'pill', text: 'Hari ' + h.urut }), mapel, tgl);
+    });
+
+    box.appendChild(el('div', { class: 'card', style: 'margin-bottom:12px' },
+      el('h3', { text: 'Gelombang ' + g.kode + ' · Kelas ' + g.kelas }),
+      rows,
+      el('div', { class: 'actions' },
+        el('button', { text: 'Simpan gelombang ' + g.kode, onclick: () => simpanGelombang(g.kode) }))
+    ));
+  });
+}
+
+async function simpanGelombang(kode) {
+  const g = jadwalGel.find(x => x.kode === kode);
+  try {
+    for (const h of g.hari) {
+      const ref = inputRefs[h.id];
+      const mapel = ref.mapel.value.trim();
+      const tanggal = ref.tgl.value;
+      if (!mapel || !tanggal) throw new Error('Mata pelajaran dan tanggal wajib diisi.');
+      await api('PATCH', 'jadwal_hari?id=eq.' + h.id, { mapel, tanggal }, 'return=minimal');
+    }
+    toast('Jadwal gelombang ' + kode + ' disimpan.');
+    await loadJadwal();
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+function bacaFormSesi() {
+  return {
+    jam_mulai: $('sMulai').value || '07:00',
+    durasi_menit: Number($('sDurasi').value),
+    jeda_menit: Number($('sJeda').value),
+    ishoma_setelah: Number($('sIshomaSetelah').value),
+    ishoma_menit: Number($('sIshoma').value),
+    jumlah_sesi: Number($('sJumlah').value)
+  };
+}
+
+function isiSesi(s) {
+  $('sMulai').value = String(s.jam_mulai).slice(0, 5);
+  $('sDurasi').value = s.durasi_menit;
+  $('sJeda').value = s.jeda_menit;
+  $('sIshomaSetelah').value = s.ishoma_setelah;
+  $('sIshoma').value = s.ishoma_menit;
+  $('sJumlah').value = s.jumlah_sesi;
+  renderPreviewSesi();
+}
+
+function hitungSesi(f) {
+  const [jh, jm] = f.jam_mulai.split(':').map(Number);
+  let mulai = jh * 60 + jm;
+  const out = [];
+  for (let n = 1; n <= f.jumlah_sesi; n++) {
+    const a = mulai, b = mulai + f.durasi_menit;
+    out.push({ n, jam: fmtJam(a) + ' - ' + fmtJam(b) });
+    mulai = b + (n === f.ishoma_setelah ? f.ishoma_menit : f.jeda_menit);
+  }
+  return out;
+}
+
+function fmtJam(m) {
+  const j = Math.floor(m / 60), k = m % 60;
+  return String(j).padStart(2, '0') + '.' + String(k).padStart(2, '0');
+}
+
+function renderPreviewSesi() {
+  const f = bacaFormSesi();
+  const box = $('sesiPreview');
+  box.replaceChildren();
+  if (!f.durasi_menit || !f.jumlah_sesi || isNaN(f.jam_mulai.length)) return;
+
+  const rows = hitungSesi(f);
+  box.appendChild(el('table', {},
+    el('thead', {}, el('tr', {}, el('th', { text: 'Sesi' }), el('th', { text: 'Waktu (WIB)' }))),
+    el('tbody', {}, rows.map(r => el('tr', {}, el('td', { text: String(r.n) }), el('td', { text: r.jam }))))
+  ));
+}
+
+async function simpanSesi() {
+  const f = bacaFormSesi();
+  const angka = [f.durasi_menit, f.jeda_menit, f.ishoma_setelah, f.ishoma_menit, f.jumlah_sesi];
+  if (angka.some(isNaN) || f.durasi_menit < 1 || f.jumlah_sesi < 1) {
+    return toast('Isi durasi dan jumlah sesi dengan benar.', true);
+  }
+  try {
+    await api('PATCH', 'pengaturan_sesi?id=eq.1', f, 'return=minimal');
+    toast('Jam sesi disimpan. Berlaku untuk generate berikutnya.');
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+// ============================================================
+// TAB SEKOLAH
+// ============================================================
+async function loadSekolah() {
+  sekolahList = await api('GET', 'schools?select=id,nama,npsn&order=nama');
+  renderSekolah();
+}
+
+function renderSekolah() {
+  const cari = $('sCari').value.trim().toLowerCase();
+  const list = sekolahList.filter(s => !cari || s.nama.toLowerCase().includes(cari) || String(s.npsn || '').includes(cari));
+  $('sTotal').textContent = sekolahList.length + ' sekolah terdaftar';
+
+  const body = $('sBody');
+  body.replaceChildren();
+  list.forEach((s, i) => {
+    body.appendChild(el('tr', {},
+      el('td', { text: String(i + 1) }),
+      el('td', { text: s.nama }),
+      el('td', { text: s.npsn || '-' }),
+      el('td', {}, el('button', { class: 'danger', text: 'Hapus', onclick: () => hapusSekolah(s) }))
+    ));
+  });
+  if (!list.length) {
+    body.appendChild(el('tr', {}, el('td', { colspan: '4', class: 'muted', text: 'Belum ada sekolah.' })));
+  }
+}
+
+async function tambahSekolah() {
+  const nama = $('sNama').value.trim();
+  const npsn = $('sNpsn').value.trim();
+  if (!nama) return toast('Nama sekolah wajib diisi.', true);
+  try {
+    await api('POST', 'schools', { nama, npsn: npsn || null }, 'return=minimal');
+    $('sNama').value = '';
+    $('sNpsn').value = '';
+    toast('Sekolah ditambahkan.');
+    await loadSekolah();
+  } catch (e) {
+    toast(/duplicate|unique/i.test(e.message) ? 'Nama sekolah sudah ada.' : e.message, true);
+  }
+}
+
+async function hapusSekolah(s) {
+  if (!confirm('Hapus sekolah "' + s.nama + '"? Data siswa yang sudah dibuat tetap ada, tetapi tidak lagi terhubung ke sekolah ini.')) return;
+  try {
+    await api('DELETE', 'schools?id=eq.' + s.id, undefined, 'return=minimal');
+    toast('Sekolah dihapus.');
+    await loadSekolah();
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+
+async function importSekolah(event) {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '', raw: false });
+    const ada = new Set(sekolahList.map(s => norm(s.nama)));
+    const baru = [];
+    let dilewati = 0;
+
+    rows.forEach((r, i) => {
+      const nama = String(r[0] ?? '').trim();
+      const npsn = String(r[1] ?? '').trim();
+      if (i === 0 && /nama/i.test(nama)) return;
+      if (!nama) return;
+      if (ada.has(norm(nama))) { dilewati++; return; }
+      ada.add(norm(nama));
+      baru.push({ nama, npsn: npsn || null });
+    });
+
+    if (!baru.length) return toast('Tidak ada sekolah baru. ' + dilewati + ' sudah terdaftar.');
+
+    for (let i = 0; i < baru.length; i += 200) {
+      await api('POST', 'schools', baru.slice(i, i + 200), 'return=minimal');
+    }
+    toast(baru.length + ' sekolah ditambahkan, ' + dilewati + ' dilewati karena sudah ada.');
+    await loadSekolah();
+  } catch (e) {
+    toast('Gagal import: ' + e.message, true);
+  }
+}
+
+// ============================================================
+// TAB MONITOR
+// ============================================================
+async function loadMonitor() {
+  const [gel, sekolah, status] = await Promise.all([
+    api('GET', 'gelombang?select=kode,kelas&order=kode'),
+    api('GET', 'schools?select=id,nama,npsn&order=nama'),
+    api('GET', 'v_status_sekolah?select=*')
+  ]);
+  kodeGel = gel;
+  sekolahList = sekolah;
+  statusMap = {};
+  status.forEach(r => {
+    if (!statusMap[r.school_id]) statusMap[r.school_id] = {};
+    statusMap[r.school_id][r.gelombang] = r;
+  });
+  renderMonitor();
+}
+
+function jumlahDi(sid, kode) {
+  const r = statusMap[sid] && statusMap[sid][kode];
+  return r ? Number(r.jumlah_siswa) || 0 : 0;
+}
+
+function selGel(sid, kode) {
+  const r = statusMap[sid] && statusMap[sid][kode];
+  if (!r || !Number(r.jumlah_siswa)) return el('td', {}, el('span', { class: 'no', text: 'Belum' }));
+  return el('td', {},
+    el('span', { class: 'ok', text: r.jumlah_siswa + ' siswa' }), el('br'),
+    el('span', { class: 'muted', style: 'margin:0', text: waktu(r.terakhir) })
+  );
+}
+
+function renderMonitor() {
+  const cari = $('mCari').value.trim().toLowerCase();
+  const hanyaBelum = $('mBelum').checked;
+  const total = sekolahList.length;
+
+  // Header tabel sesuai gelombang
+  const head = $('mHead');
+  head.replaceChildren(
+    el('th', { text: 'No' }), el('th', { text: 'Sekolah' }), el('th', { text: 'NPSN' }),
+    ...kodeGel.map(g => el('th', { text: 'Gel ' + g.kode + ' (kelas ' + g.kelas + ')' }))
+  );
+
+  // Ringkasan
+  const ringkas = $('mRingkas');
+  ringkas.replaceChildren();
+  kodeGel.forEach(g => {
+    const n = sekolahList.filter(s => jumlahDi(s.id, g.kode) > 0).length;
+    ringkas.appendChild(el('div', { class: 'stat' },
+      el('strong', { text: n + ' / ' + total }),
+      el('span', { text: 'Gelombang ' + g.kode + ' sudah dibuat' })
+    ));
+  });
+
+  // Isi tabel
+  const body = $('mBody');
+  body.replaceChildren();
+  let no = 0;
+  sekolahList.forEach(s => {
+    const belum = kodeGel.some(g => jumlahDi(s.id, g.kode) === 0);
+    if (hanyaBelum && !belum) return;
+    if (cari && !(s.nama.toLowerCase().includes(cari) || String(s.npsn || '').includes(cari))) return;
+    no++;
+    body.appendChild(el('tr', {},
+      el('td', { text: String(no) }),
+      el('td', { text: s.nama }),
+      el('td', { text: s.npsn || '-' }),
+      ...kodeGel.map(g => selGel(s.id, g.kode))
+    ));
+  });
+
+  if (!body.children.length) {
+    body.appendChild(el('tr', {}, el('td', { colspan: String(3 + kodeGel.length), class: 'muted', text: 'Tidak ada data.' })));
+  }
+}
+
+function exportMonitor() {
+  const header = ['No', 'Sekolah', 'NPSN',
+    ...kodeGel.map(g => 'Gel ' + g.kode + ' - jumlah siswa'),
+    ...kodeGel.map(g => 'Gel ' + g.kode + ' - terakhir dibuat')];
+
+  const rows = sekolahList.map((s, i) => [
+    i + 1, s.nama, s.npsn || '',
+    ...kodeGel.map(g => jumlahDi(s.id, g.kode)),
+    ...kodeGel.map(g => {
+      const r = statusMap[s.id] && statusMap[s.id][g.kode];
+      return r && Number(r.jumlah_siswa) ? r.terakhir : '';
+    })
+  ]);
+
+  const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Monitor');
+  XLSX.writeFile(wb, 'Monitor_ASSIKS_' + new Date().toISOString().slice(0, 10) + '.xlsx');
+}
+
+// Sembunyikan panel input jam sesi saat nilai berubah
+document.querySelectorAll('#tab-jadwal .grid input').forEach(i => i.addEventListener('input', renderPreviewSesi));
+</script>
+</body>
+</html>
