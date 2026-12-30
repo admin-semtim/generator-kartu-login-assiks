@@ -10,7 +10,8 @@ const CONFIG = {
 // ============================================================
 let config = null;          // jadwal, sesi, dan sekolah dari Apps Script
 let sekolahSet = new Set(); // nama sekolah ter-normalisasi yang sudah ada di master
-let logoData = null;
+let logoData = null;        // data PNG logo untuk PDF
+let logoRatio = 1;          // lebar / tinggi logo asli
 let selectedFile = null;
 let fileName = '';
 let siswaSiap = [];
@@ -20,6 +21,7 @@ let urlKartu = null, urlHadir = null;
 
 const DEFAULT_FILE_LABEL = 'Klik atau seret file Excel ke sini';
 const DEFAULT_FILE_META = 'Mendukung format .xlsx / .xls';
+const TAHUN_DAFTAR_HADIR = '2027';
 
 const BULAN_SINGKAT = {
   'Januari': 'Jan', 'Februari': 'Feb', 'Maret': 'Mar', 'April': 'Apr', 'Mei': 'Mei', 'Juni': 'Jun',
@@ -53,6 +55,7 @@ function loadLogo() {
   return new Promise(resolve => {
     const img = new Image();
     img.onload = () => {
+      logoRatio = img.naturalWidth / img.naturalHeight || 1;
       const c = document.createElement('canvas');
       c.width = img.naturalWidth;
       c.height = img.naturalHeight;
@@ -474,6 +477,18 @@ function potong(doc, teks, maks) {
   return t + '...';
 }
 
+// Ukuran logo dengan mempertahankan proporsi asli.
+// tinggi tetap, lebar dibatasi maksWidth (jika logo sangat lebar, tinggi ikut mengecil)
+function ukuranLogo(tinggi, maksWidth) {
+  let lw = tinggi * logoRatio;
+  let lh = tinggi;
+  if (lw > maksWidth) {
+    lw = maksWidth;
+    lh = maksWidth / logoRatio;
+  }
+  return { w: lw, h: lh };
+}
+
 function newDoc() {
   const { jsPDF } = window.jspdf;
   return new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
@@ -520,9 +535,9 @@ function drawKartu(doc, s, x, y, w, h) {
   doc.roundedRect(x, y, w, h, 2, 2, 'FD');
 
   // ----- Header: logo, judul, nama sekolah -----
-  const LOGO = 9;
-  if (logoData) doc.addImage(logoData, 'PNG', x + PAD, y + PAD, LOGO, LOGO);
-  const tx = x + PAD + LOGO + 2.5;
+  const logo = ukuranLogo(9, 14);
+  if (logoData) doc.addImage(logoData, 'PNG', x + PAD, y + PAD, logo.w, logo.h);
+  const tx = x + PAD + (logoData ? logo.w + 2.5 : 0);
   const tw = x + w - PAD - tx;
 
   gaya(doc, INK, 'bold', 8.5);
@@ -543,7 +558,7 @@ function drawKartu(doc, s, x, y, w, h) {
   doc.text(lines, tx, baseSekolah);
 
   const bawahTeks = baseSekolah + (lines.length - 1) * sz * 0.41 + 1.2;
-  const bawahHeader = Math.max(y + PAD + LOGO, bawahTeks);
+  const bawahHeader = Math.max(y + PAD + (logoData ? logo.h : 0), bawahTeks);
   doc.setDrawColor(...LINE);
   doc.setLineWidth(0.3);
   doc.line(x + PAD, bawahHeader + 1.2, x + w - PAD, bawahHeader + 1.2);
@@ -610,12 +625,12 @@ function drawKartu(doc, s, x, y, w, h) {
   });
   yy += jadwalH + 2;
 
-  // ----- Kredensial -----
+  // ----- Nomor peserta & password -----
   const CRED_H = 13;
   doc.setDrawColor(...LINE);
   doc.roundedRect(boxX, yy, boxW, CRED_H, 1.5, 1.5, 'S');
 
-  [['Username (NISN)', s.nisn], ['Password', s.nisn]].forEach((c, i) => {
+  [['Nomor Peserta', s.nisn], ['Password', s.nisn]].forEach((c, i) => {
     const by = yy + 5 + i * 5.5;
     gaya(doc, INK, 'bold', 7);
     doc.text(c[0], boxX + 3, by);
@@ -665,13 +680,18 @@ async function buatPdfHadir(list, onProgress) {
 
 function drawHalamanHadir(doc, g) {
   const L = 15;
+  const R = 195;
 
+  // Kop: logo proporsional di kiri, judul di tengah
   doc.setTextColor(0, 0, 0);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
   doc.text('DAFTAR HADIR PESERTA', 105, 16, { align: 'center' });
   doc.text('ASESMEN STANDAR SISWA KOTA SEMARANG', 105, 22, { align: 'center' });
-  doc.text('TAHUN 2026', 105, 28, { align: 'center' });
-  if (logoData) doc.addImage(logoData, 'PNG', L, 10, 18, 18);
+  doc.text('TAHUN ' + TAHUN_DAFTAR_HADIR, 105, 28, { align: 'center' });
+  if (logoData) {
+    const logo = ukuranLogo(18, 40);
+    doc.addImage(logoData, 'PNG', L, 10, logo.w, logo.h);
+  }
 
   doc.setFontSize(9.5);
   const meta = [
@@ -681,22 +701,23 @@ function drawHalamanHadir(doc, g) {
   ];
   meta.forEach((m, i) => {
     const y = 42 + i * 8;
+    doc.setFont('helvetica', 'bold');
     doc.text(m[0], L, y);
     doc.text(':', L + 42, y);
     doc.setFont('helvetica', 'normal');
     doc.text(potong(doc, m[1], 90), L + 45, y);
     doc.line(L + 45, y + 1.2, L + 105, y + 1.2);
-    doc.setFont('helvetica', 'bold');
 
+    doc.setFont('helvetica', 'bold');
     doc.text(m[2], 120, y);
     doc.text(':', 136, y);
     doc.setFont('helvetica', 'normal');
     doc.text(potong(doc, m[3], 40), 139, y);
-    doc.line(139, y + 1.2, L + 180, y + 1.2);
-    doc.setFont('helvetica', 'bold');
+    doc.line(139, y + 1.2, R, y + 1.2);
   });
 
   // Baris ruang
+  doc.setFont('helvetica', 'bold');
   doc.text('RUANG', L, 66);
   doc.text(':', L + 42, 66);
   doc.setFont('helvetica', 'normal');
@@ -706,7 +727,7 @@ function drawHalamanHadir(doc, g) {
   doc.autoTable({
     startY: 74,
     margin: { left: L, right: 15 },
-    head: [['No.', 'NISN', 'Nama Peserta', 'Tanda Tangan']],
+    head: [['No.', 'Nomor Peserta', 'Nama Peserta', 'Tanda Tangan']],
     body: g.siswa.map((st, i) => [i + 1, st.nisn, st.namaMurid, '']),
     theme: 'grid',
     headStyles: { fillColor: [2, 132, 199], textColor: 255, halign: 'center', fontStyle: 'bold' },
@@ -718,8 +739,10 @@ function drawHalamanHadir(doc, g) {
     }
   });
 
+  // Rekap kehadiran
   let y = doc.lastAutoTable.finalY + 8;
-  if (y > 240) { doc.addPage(); y = 20; }
+  const BUTUH = 22 + 34; // rekap + blok tanda tangan
+  if (y + BUTUH > 285) { doc.addPage(); y = 20; }
 
   doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
   ['Jumlah Peserta yang Seharusnya Hadir', 'Jumlah Peserta yang Tidak Hadir', 'Jumlah Peserta Hadir'].forEach((t, i) => {
@@ -727,10 +750,25 @@ function drawHalamanHadir(doc, g) {
     doc.text(': ______ peserta', L + 70, y + i * 6);
   });
 
-  doc.text('Proktor', 120, y);
-  doc.text('Pengawas', 165, y);
-  doc.text('(................)', 115, y + 22);
-  doc.text('(................)', 160, y + 22);
-  doc.text('NIP.', 115, y + 27);
-  doc.text('NIP.', 160, y + 27);
+  // Blok tanda tangan: Proktor di kiri, Pengawas di kanan, lebar cukup untuk nama panjang
+  const sy = y + 22;
+  const kolom = [
+    { x: 15, label: 'Proktor' },
+    { x: 115, label: 'Pengawas' }
+  ];
+  kolom.forEach(k => {
+    const pusat = k.x + 40;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9);
+    doc.text(k.label, pusat, sy, { align: 'center' });
+
+    // Garis nama (ruang tanda tangan ada di atasnya)
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5);
+    doc.setLineWidth(0.2);
+    doc.line(k.x + 5, sy + 18, k.x + 75, sy + 18);
+    doc.text('Nama lengkap', k.x + 5, sy + 21.5);
+
+    // Garis NIP
+    doc.text('NIP.', k.x + 5, sy + 27);
+    doc.line(k.x + 16, sy + 27, k.x + 75, sy + 27);
+  });
 }
